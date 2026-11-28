@@ -216,7 +216,7 @@
   canvas.style.opacity = .42;
   const clock = new THREE.Clock();
   let visible = true;
-  new IntersectionObserver(en => visible = en[0].isIntersecting, {threshold:0}).observe(document.getElementById('hero'));
+  const heroEl = document.getElementById('hero'); if(heroEl) new IntersectionObserver(en => visible = en[0].isIntersecting, {threshold:0}).observe(heroEl);
 
   function animate(){
     requestAnimationFrame(animate);

@@ -1,25 +1,3 @@
-/* ===== وضع قائمة الانتظار (Waiting List Mode) =====
-   false = الحجز والدفع الطبيعي شغال. true = بنقفل الدفع المباشر ونفتح تسجيل قائمة الانتظار.
-   القائمة سرية: مفيش أي عداد أو رقم بيتعرض للعميل، ومفيش خانة تليفون أو واتساب. */
-const WAITLIST_MODE = false;
-/* مفتاح Web3Forms (بيوصّل الطلبات لإيميل الشركة من غير ما الإيميل يظهر في الموقع) */
-const WAITLIST_FORM_KEY = 'd5baa0ad-e83d-4a53-99e1-a855eb9a674a';
-
-/* ===== أكواد الخصم (Promo Codes) =====
-   الصيغة: "الكود": نسبة الخصم. زوّد كود جديد بسطر واحد أو امسح السطر لما العرض يخلص.
-   تنبيه: الأكواد ظاهرة لأي حد يفتح ملف الـ JS (مفيش سيرفر). */
-const PROMO_CODES = {
-  "NOGA": 50
-};
-
-/* ===== روابط الدفع بالكارت (Paymob) =====
-   املى الروابط هنا لما حساب Paymob يتفعّل. وهي فاضية: مفيش أي زرار أو شعار كروت بيظهر.
-   مفاتيح الباقات: starter / pro / full */
-const PAYMOB_LINKS = {
-  starter: '',
-  pro: '',
-  full: ''
-};
 (function(){
   const map = {'باقة بداية':'starter','باقة احتراف':'pro','باقة براند كامل':'full'};
   let any = false;
@@ -33,22 +11,8 @@ const PAYMOB_LINKS = {
     a.textContent = 'الدفع بالبطاقة (Visa / Mastercard / Apple Pay) 💳';
     box.insertBefore(a, ip);
   });
-  if(any) document.body.classList.add('has-cards');
+  if(any || Object.values(PAYMOB_LINKS).some(v => (v || '').trim())) document.body.classList.add('has-cards');
 })();
-
-/* ===== قائمة الفيديوهات (بتتملي من مجلد assets/videos) ===== */
-const REELS = [
-  { src: 'assets/videos/01.mp4', title: '' },
-  { src: 'assets/videos/02.mp4', title: '' },
-  { src: 'assets/videos/03.mp4', title: '' },
-  { src: 'assets/videos/04.mp4', title: '' },
-  { src: 'assets/videos/05.mp4', title: '' },
-  { src: 'assets/videos/10.mp4', title: '' },
-  { src: 'assets/videos/11.mp4', title: '' },
-  { src: 'assets/videos/12.mp4', title: '' },
-  { src: 'assets/videos/13.mp4', title: '' },
-  { src: 'assets/videos/14.mp4', title: '' },
-];
 
 /* بناء الريلز مع إخفاء اللي لسه مش متاح */
 (function buildReels(){
@@ -72,6 +36,26 @@ const REELS = [
     video.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
     video.addEventListener('pause', () => card.classList.remove('playing'));
     video.addEventListener('play',  () => card.classList.add('playing'));
+    row.appendChild(card);
+  });
+})();
+
+/* فيديوهات دراسة الحالة (بتظهر بس لما تتملي CASE_STUDIES) */
+(function buildCases(){
+  const host = document.getElementById('casesSection'), row = document.getElementById('casesRow');
+  if(!host || !row || typeof CASE_STUDIES === 'undefined' || !CASE_STUDIES.length) return;
+  host.hidden = false;
+  CASE_STUDIES.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'case glass tilt-card';
+    const v = document.createElement('video');
+    v.controls = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'metadata';
+    if(c.poster) v.poster = c.poster;
+    v.src = c.src;
+    v.addEventListener('error', () => card.remove(), true);
+    card.appendChild(v);
+    if(c.title){ const h = document.createElement('h3'); h.textContent = c.title; card.appendChild(h); }
+    if(c.desc){ const p = document.createElement('p'); p.textContent = c.desc; card.appendChild(p); }
     row.appendChild(card);
   });
 })();
@@ -153,6 +137,8 @@ document.querySelectorAll('.b-tab').forEach(tab => {
   window.__renderMsg = render;
   typeSel.addEventListener('change', render);
   packSel.addEventListener('change', render);
+  const qp = new URLSearchParams(location.search).get('pack');
+  if(qp) [...packSel.options].forEach(o => { if(o.value.startsWith(qp)) packSel.value = o.value; });
   render();
   const openWith = (btn, url) => {
     const msg = build();
@@ -166,14 +152,9 @@ document.querySelectorAll('.b-tab').forEach(tab => {
   document.getElementById('sendFb').addEventListener('click', e => openWith(e.currentTarget, 'https://www.facebook.com/profile.php?id=61596886386514'));
 })();
 
-/* ===== أزرار الباقات تنقل لأداة الرسالة ===== */
+/* ===== أزرار الباقات تفتح صفحة التواصل بالباقة المختارة ===== */
 document.querySelectorAll('.pack-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const packSel = document.getElementById('msgPack');
-    [...packSel.options].forEach(o => { if(o.value.startsWith(btn.dataset.pack)) packSel.value = o.value; });
-    packSel.dispatchEvent(new Event('change'));
-    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
-  });
+  btn.addEventListener('click', () => { location.href = 'contact.html?pack=' + encodeURIComponent(btn.dataset.pack); });
 });
 
 /* ===== لوجو احتياطي لو ملف اللوجو لسه مش موجود ===== */
@@ -188,7 +169,6 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
 /* ===== تبديل العملة (جنيه / دولار) ===== */
 (function(){
   const btns = document.querySelectorAll('.cur-btn');
-  if(!btns.length) return;
   const setCur = cur => {
     btns.forEach(b => b.classList.toggle('active', b.dataset.cur === cur));
     document.body.classList.toggle('is-usd', cur === 'usd');
@@ -205,7 +185,9 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
     });
     if (typeof window.__renderMsg === 'function') window.__renderMsg();
   };
-  btns.forEach(b => b.addEventListener('click', () => setCur(b.dataset.cur)));
+  btns.forEach(b => b.addEventListener('click', () => { setCur(b.dataset.cur); try{ sessionStorage.setItem('lc_cur', b.dataset.cur); }catch(e){} }));
+  let saved = null; try{ saved = sessionStorage.getItem('lc_cur'); }catch(e){}
+  if(saved === 'usd'){ const sel = document.getElementById('msgPack'); const cur = sel ? sel.value : ''; setCur('usd'); if(sel){ [...sel.options].forEach(o => { if(o.dataset.egp === cur) sel.value = o.value; }); if(window.__renderMsg) window.__renderMsg(); } }
 })();
 
 
@@ -290,7 +272,11 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
 
 /* ===== نظام البرومو كود ===== */
 (function(){
-  window.__promo = {code:null, pct:0};
+  const stored = (() => { try{ return sessionStorage.getItem('lc_promo'); }catch(e){ return null; } })();
+  const fromUrl = (new URLSearchParams(location.search).get('promo') || '').replace(/\s+/g,'').toUpperCase();
+  const startCode = (fromUrl && Object.prototype.hasOwnProperty.call(PROMO_CODES, fromUrl)) ? fromUrl : ((stored && Object.prototype.hasOwnProperty.call(PROMO_CODES, stored)) ? stored : null);
+  window.__promo = startCode ? {code:startCode, pct:PROMO_CODES[startCode]} : {code:null, pct:0};
+  if(startCode){ try{ sessionStorage.setItem('lc_promo', startCode); }catch(e){} }
   const num = s => parseFloat(String(s).replace(/,/g,''));
   const fmt = n => { n = Math.round(n*100)/100; return Number.isInteger(n) ? n.toLocaleString('en-US') : String(n); };
   window.__promoAdj = str => window.__promo.pct ? fmt(num(str) * (100 - window.__promo.pct) / 100) : str;
@@ -344,6 +330,7 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   };
   function setPromo(code){
     window.__promo = code ? {code: code, pct: PROMO_CODES[code]} : {code:null, pct:0};
+    try{ if(code) sessionStorage.setItem('lc_promo', code); else sessionStorage.removeItem('lc_promo'); }catch(e){}
     bars.forEach(draw); renderPrices();
     if(typeof window.__renderMsg === 'function') window.__renderMsg();
     document.dispatchEvent(new Event('promochange'));
@@ -386,6 +373,8 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   if(toggle){ const host = document.createElement('div'); host.className = 'promo-host'; toggle.insertAdjacentElement('afterend', host); draw(makeBox(host, true)); }
   document.querySelectorAll('[data-promo-mini]').forEach(h => draw(makeBox(h, false)));
   document.querySelectorAll('.cur-btn').forEach(b => b.addEventListener('click', renderPrices));
+  if(window.__promo.pct){ renderPrices(); if(typeof window.__renderMsg === 'function') window.__renderMsg(); }
+  if(fromUrl && fromUrl === startCode && !stored && document.querySelector('.pack')) setTimeout(celebrate, 400);
 })();
 
 /* ===== قائمة الانتظار ===== */
@@ -398,11 +387,12 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   const mk = cls => { const d = document.createElement('div'); d.className = 'wl-banner ' + cls; d.textContent = MSG; return d; };
   const header = document.getElementById('siteHeader');
   if(header) header.insertAdjacentElement('afterend', mk('wl-top'));
-  const toggle = document.querySelector('#packages .currency-toggle');
+  const toggle = document.querySelector('.currency-toggle');
   if(toggle) toggle.insertAdjacentElement('beforebegin', mk('wl-pack glass'));
 
   /* أزرار الباقات تتحول لتسجيل الانتظار */
   const modal = document.getElementById('wlModal');
+  if(!modal) return;
   const form = document.getElementById('wlForm');
   const packSel = document.getElementById('wlPack');
   const ok = document.getElementById('wlOk');

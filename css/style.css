@@ -143,7 +143,7 @@ header,section,footer{position:relative;z-index:2}
 }
 
 /* ===== قبل/بعد ===== */
-.ba-wrap{position:relative;overflow:hidden;min-height:430px;user-select:none;touch-action:pan-y}
+.ba-wrap{position:relative;overflow:hidden;min-height:500px;user-select:none;touch-action:pan-y}
 .ba-side{padding:38px 30px;position:absolute;top:0;bottom:0;width:50%}
 .ba-after{left:0}
 .ba-before{
@@ -462,3 +462,42 @@ body.waitlist-on .pack-ip,body.waitlist-on .pack-bn,body.waitlist-on .btn-card,b
 .wl-form select option{color:#111}
 .wl-submit{width:100%;justify-content:center}
 .wl-ok{padding:18px;border-radius:14px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#86efac;font-weight:800;line-height:1.8}
+
+/* ===== متعدد الصفحات ===== */
+.main-nav a.active{color:var(--gold);position:relative}
+.main-nav a.active::after{content:"";position:absolute;inset-inline:0;bottom:-8px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--fire),var(--gold))}
+.page-head{padding-top:0}
+.page-section:first-of-type{padding-top:120px}
+body.waitlist-on .page-section:first-of-type{padding-top:50px}
+.sub-title{font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:800;text-align:center;margin:10px 0 26px;color:var(--gold)}
+.page-next{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:50px}
+.page-section + .page-section{padding-top:20px}
+.page-section:not(:first-of-type){padding-top:20px}
+.page-head .section-sub{margin-bottom:30px}
+/* الرئيسية */
+.page-index .hero{min-height:0;padding:120px 0 34px}
+.page-index .hero-inner{gap:22px}
+body.waitlist-on.page-index .hero{padding-top:50px}
+.gate{padding:10px 0 80px;position:relative;z-index:2}
+.gate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gate-card{display:flex;flex-direction:column;gap:10px;padding:26px 22px;border-radius:22px;text-align:start;color:var(--txt);transition:border-color .25s,transform .2s}
+.gate-card:hover{border-color:rgba(255,184,0,.55)}
+.gate-ico{font-size:2.2rem}
+.gate-card h3{font-size:1.15rem;font-weight:800}
+.gate-card p{color:var(--dim);font-size:.95rem;flex:1}
+.gate-go{color:var(--gold);font-weight:800}
+@media (max-width:980px){.gate-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.gate-grid{grid-template-columns:1fr}}
+/* دراسة الحالة */
+.cases-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:50px}
+.case{padding:14px;border-radius:20px}
+.case video{width:100%;border-radius:14px;background:#000;display:block}
+.case h3{margin:12px 6px 4px;font-weight:800}
+.case p{margin:0 6px 6px;color:var(--dim);font-size:.95rem}
+/* FAQ */
+.faq{max-width:760px;margin:50px auto 0;display:grid;gap:12px}
+.faq .sub-title{margin-bottom:10px}
+.faq details{padding:16px 20px;border-radius:16px}
+.faq summary{cursor:pointer;font-weight:800}
+.faq details p{margin-top:10px;color:var(--dim);line-height:1.9}
+.msg-promo{margin:6px 0 14px}
