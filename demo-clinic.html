@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فلامنجو سكين كلينيك | عيادات الجلدية والتجميل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#E75D8A; --pink-deep:#C2436B; --plum:#40222E; --blush:#FDF6F4;
+  --gold:#D9A05B; --white:#fff; --muted:#8A6B75;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Noto Sans Arabic',sans-serif;background:var(--blush);color:var(--plum);line-height:1.7}
+.wrap{max-width:480px;margin:0 auto;padding:0 20px}
+/* Hero */
+.hero{background:linear-gradient(160deg,#FBE3EC 0%,#F7C9D9 45%,#EF9DBB 100%);padding:56px 0 44px;text-align:center;border-radius:0 0 40px 40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;bottom:-70px;left:-70px;width:210px;height:210px;background:rgba(255,255,255,.35);border-radius:50%}
+.hero::before{content:"";position:absolute;top:-50px;right:-50px;width:160px;height:160px;background:rgba(255,255,255,.28);border-radius:50%}
+.logo-badge{width:74px;height:74px;margin:0 auto 14px;background:var(--white);border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(194,67,107,.25);position:relative;z-index:1}
+.hero h1{font-size:30px;font-weight:900;color:var(--plum);position:relative;z-index:1}
+.hero .en{font-size:13px;letter-spacing:3px;color:var(--pink-deep);font-weight:700;position:relative;z-index:1}
+.hero p.tag{font-size:17px;font-weight:700;color:var(--pink-deep);margin-top:8px;position:relative;z-index:1}
+.branches-chips{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.75);color:var(--plum);font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid rgba(231,93,138,.3)}
+.cta{display:inline-block;margin-top:22px;background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;font-size:18px;font-weight:800;padding:15px 42px;border-radius:999px;text-decoration:none;box-shadow:0 12px 28px rgba(194,67,107,.4);position:relative;z-index:1;border:none;font-family:inherit;cursor:pointer}
+.stats{display:flex;justify-content:center;gap:12px;margin-top:26px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.85);border-radius:16px;padding:10px 16px;min-width:92px;box-shadow:0 4px 14px rgba(194,67,107,.12)}
+.stat b{display:block;font-size:19px;color:var(--pink-deep);font-weight:900}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600}
+/* Sections */
+section{padding:34px 0 6px}
+h2{font-size:22px;font-weight:900;text-align:center;margin-bottom:4px}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--white);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 6px 18px rgba(64,34,46,.07);border:1px solid #F7E4EA}
+.card .ic{width:48px;height:48px;margin:0 auto 10px;background:linear-gradient(135deg,#FBE3EC,#F7C9D9);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px}
+.card h3{font-size:14.5px;font-weight:800;margin-bottom:3px}
+.card p{font-size:12px;color:var(--muted)}
+/* Why */
+.why{display:flex;flex-direction:column;gap:12px}
+.why .row{display:flex;align-items:center;gap:14px;background:var(--white);border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(64,34,46,.07);border:1px solid #F7E4EA}
+.why .row .ic{width:44px;height:44px;flex:0 0 44px;background:linear-gradient(135deg,#FBE3EC,#F7C9D9);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px}
+.why .row b{font-size:15px;font-weight:800;display:block}
+.why .row span{font-size:12.5px;color:var(--muted)}
+/* Reviews */
+.rev{background:var(--white);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(64,34,46,.07);border:1px solid #F7E4EA;margin-bottom:12px}
+.rev .stars{color:var(--gold);font-size:15px;letter-spacing:2px}
+.rev p{font-size:13.5px;margin:8px 0 10px}
+.rev .who{display:flex;align-items:center;gap:10px}
+.rev .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.rev .who b{font-size:13.5px}
+.rev .who span{display:block;font-size:11.5px;color:var(--muted)}
+/* Booking */
+.book{background:linear-gradient(160deg,var(--plum),#5A3040);border-radius:28px;padding:26px 20px;margin:0 20px;color:#fff}
+.book h2{color:#fff}
+.book .sub{color:#E8C9D4}
+.f-group{margin-bottom:13px}
+.f-group label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;color:#F4D7E0}
+.f-group input,.f-group select{width:100%;padding:13px 14px;border-radius:13px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;font-family:inherit;font-size:14.5px;outline:none}
+.f-group input::placeholder{color:#CBA3B1}
+.f-group select option{color:var(--plum)}
+.f-group input:focus,.f-group select:focus{border-color:var(--pink)}
+.book .cta{width:100%;margin-top:6px}
+.success{display:none;text-align:center;padding:16px 4px}
+.success .ok{width:66px;height:66px;margin:0 auto 12px;background:#2ECC8F;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
+.success h3{font-size:19px;font-weight:900;margin-bottom:6px}
+.success p{font-size:13.5px;color:#E8C9D4}
+/* Branches */
+.branch{background:var(--white);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(64,34,46,.07);border:1px solid #F7E4EA;margin-bottom:12px}
+.branch b{font-size:15.5px;font-weight:800}
+.branch p{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.branch .btns{display:flex;gap:8px}
+.s-btn{flex:1;text-align:center;font-size:13px;font-weight:800;padding:11px 8px;border-radius:12px;text-decoration:none}
+.s-btn.pink{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff}
+.s-btn.ghost{border:1.5px solid var(--pink);color:var(--pink-deep)}
+/* Footer */
+footer{text-align:center;padding:26px 20px 34px;color:var(--muted);font-size:12px}
+footer .demo{display:inline-block;margin-top:8px;background:#F7E4EA;color:var(--pink-deep);font-weight:700;padding:5px 14px;border-radius:999px;font-size:11.5px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo-badge">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 21c-4 0-7-2.6-7-6.5C5 10 8 7 12 7c1.5 0 2.2-.8 2.2-2 0-1.4-1.3-2.2-2.7-2" stroke="#C2436B" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.6" cy="4.6" r="1.5" fill="#E75D8A"/><path d="M8.5 14.5c1 1.6 2.3 2.5 4 2.5s3.2-1 4-2.7" stroke="#E75D8A" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <h1>فلامنجو سكين كلينيك</h1>
+    <div class="en">FLAMINGO SKIN CLINIC</div>
+    <p class="tag">عيادات الجلدية والتجميل — بشرتك تستاهل الأفضل</p>
+    <div class="branches-chips">
+      <span class="chip">📍 التجمع الخامس — إليجانتري مول</span>
+      <span class="chip">📍 الشيخ زايد</span>
+    </div>
+    <a class="cta" href="#book">احجز كشفك أونلاين</a>
+    <div class="stats">
+      <div class="stat"><b>+58K</b><span>متابع</span></div>
+      <div class="stat"><b>+5K</b><span>مريض سعيد</span></div>
+      <div class="stat"><b>فرعين</b><span>في القاهرة</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <h2>خدماتنا وتخصصاتنا</h2>
+    <p class="sub">أحدث تقنيات العناية بالبشرة والتجميل غير الجراحي</p>
+    <div class="grid">
+      <div class="card"><div class="ic">✨</div><h3>ليزر إزالة الشعر</h3><p>أحدث أجهزة الليزر الآمنة لكل أنواع البشرة</p></div>
+      <div class="card"><div class="ic">💉</div><h3>فيلر وبوتوكس</h3><p>حقن تجميلية بنتائج طبيعية وأيدي خبيرة</p></div>
+      <div class="card"><div class="ic">🌸</div><h3>ميزوثيرابي</h3><p>نضارة وإشراق للبشرة وعلاج تساقط الشعر</p></div>
+      <div class="card"><div class="ic">💧</div><h3>هيدرافيشل</h3><p>تنظيف عميق وترطيب فوري للبشرة</p></div>
+      <div class="card"><div class="ic">🔬</div><h3>علاج حب الشباب</h3><p>برامج علاجية للحبوب والآثار والتصبغات</p></div>
+      <div class="card"><div class="ic">🌟</div><h3>جلسات النضارة</h3><p>تقشير وتفتيح وتوحيد لون البشرة</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2>ليه فلامنجو؟</h2>
+    <p class="sub">ثقة آلاف المرضى في التجمع والشيخ زايد</p>
+    <div class="why">
+      <div class="row"><div class="ic">👩‍⚕️</div><div><b>أطباء جلدية متخصصون</b><span>فريق طبي مؤهل وخبرة سنوات في التجميل غير الجراحي</span></div></div>
+      <div class="row"><div class="ic">🛡️</div><div><b>تعقيم وأمان كامل</b><span>معايير تعقيم صارمة ومستحضرات أصلية معتمدة</span></div></div>
+      <div class="row"><div class="ic">📅</div><div><b>حجز سهل ومتابعة مستمرة</b><span>احجز أونلاين في دقيقة وفريقنا يتابع معاك بعد الجلسة</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2>آراء مرضانا</h2>
+    <p class="sub">تقييمات حقيقية من زوار العيادة</p>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      <p>"أحسن عيادة جربتها في التجمع، الدكتورة شرحتلي حالة بشرتي بالتفصيل والنتيجة بعد جلستين ميزوثيرابي واضحة جداً."</p>
+      <div class="who"><div class="av">م</div><div><b>مريم س.</b><span>جلسات ميزوثيرابي — التجمع</span></div></div>
+    </div>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      <p>"الحجز سهل والمكان نضيف والتعقيم واضح في كل حاجة. عملت هيدرافيشل وطلعت مبسوطة جداً من النتيجة."</p>
+      <div class="who"><div class="av">س</div><div><b>سارة ع.</b><span>هيدرافيشل — الشيخ زايد</span></div></div>
+    </div>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      <p>"كنت خايفة من الفيلر بس النتيجة طلعت طبيعية جداً زي ما وعدوني بالظبط. شكراً فلامنجو!"</p>
+      <div class="who"><div class="av">ن</div><div><b>نورهان م.</b><span>فيلر شفايف — التجمع</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="book">
+    <h2>احجز موعدك</h2>
+    <p class="sub">املأ البيانات وهنأكد معاك الحجز في أسرع وقت</p>
+    <form id="bookForm" novalidate>
+      <div class="f-group"><label>الاسم بالكامل</label><input type="text" id="fName" placeholder="اكتب اسمك" required></div>
+      <div class="f-group"><label>رقم الموبايل</label><input type="tel" id="fPhone" placeholder="01xxxxxxxxx" required></div>
+      <div class="f-group"><label>الخدمة المطلوبة</label>
+        <select id="fService" required>
+          <option value="">اختار الخدمة</option>
+          <option>كشف جلدية</option><option>ليزر إزالة الشعر</option><option>فيلر وبوتوكس</option>
+          <option>ميزوثيرابي</option><option>هيدرافيشل</option><option>جلسات نضارة</option>
+        </select>
+      </div>
+      <div class="f-group"><label>الفرع</label>
+        <select id="fBranch" required>
+          <option value="">اختار الفرع</option>
+          <option>التجمع الخامس — إليجانتري مول</option>
+          <option>الشيخ زايد</option>
+        </select>
+      </div>
+      <div class="f-group"><label>اليوم المفضل</label><input type="date" id="fDate" required></div>
+      <button class="cta" type="submit" id="submitBtn">تأكيد الحجز</button>
+    </form>
+    <div class="success" id="successBox">
+      <div class="ok">✓</div>
+      <h3>تم استلام طلب الحجز!</h3>
+      <p id="successText">هنتواصل معاك قريب لتأكيد الموعد.</p>
+    </div>
+  </div>
+</section>
+
+<section id="branches">
+  <div class="wrap">
+    <h2>فروعنا</h2>
+    <p class="sub">قريبين منك أينما كنت</p>
+    <div class="branch">
+      <b>فرع التجمع الخامس</b>
+      <p>إليجانتري مول — عيادة L16، القاهرة الجديدة<br>يومياً من 11 صباحاً حتى 9 مساءً</p>
+      <div class="btns">
+        <a class="s-btn pink" href="#book">احجز في الفرع</a>
+        <a class="s-btn ghost" href="https://www.google.com/maps/search/Elegantri+Mall+New+Cairo" target="_blank" rel="noopener">الاتجاهات</a>
+      </div>
+    </div>
+    <div class="branch">
+      <b>فرع الشيخ زايد</b>
+      <p>الشيخ زايد، الجيزة<br>يومياً من 12 ظهراً حتى 10 مساءً</p>
+      <div class="btns">
+        <a class="s-btn pink" href="#book">احجز في الفرع</a>
+        <a class="s-btn ghost" href="https://www.instagram.com/flamingo.skin.clinic/" target="_blank" rel="noopener">إنستجرام العيادة</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  فلامنجو سكين كلينيك — جميع الحقوق محفوظة © 2026
+  <br><span class="demo">نموذج تجريبي — تصميم وتنفيذ LetUsCook</span>
+</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const form = document.getElementById('bookForm');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const service = document.getElementById('fService').value;
+  const branch = document.getElementById('fBranch').value;
+  const date = document.getElementById('fDate').value;
+  if (!name || !phone || !service || !branch || !date) {
+    [...form.querySelectorAll('input,select')].forEach(el => {
+      if (!el.value) el.style.borderColor = '#FF6B6B';
+    });
+    return;
+  }
+  document.getElementById('successText').textContent =
+    'شكراً يا ' + name.split(' ')[0] + '! طلبك لـ"' + service + '" في فرع ' + branch.split(' —')[0] + ' يوم ' + date + ' وصلنا، وهنأكد معاك على ' + phone + '.';
+  form.style.display = 'none';
+  document.getElementById('successBox').style.display = 'block';
+});
+// Pre-filled state for the demo video
+if (params.get('demo') === 'filled') {
+  document.getElementById('fName').value = 'د. أحمد';
+  document.getElementById('fPhone').value = '01001234567';
+  document.getElementById('fService').value = 'كشف جلدية';
+  document.getElementById('fBranch').value = 'التجمع الخامس — إليجانتري مول';
+  document.getElementById('fDate').value = '2026-11-30';
+  document.getElementById('submitBtn').style.boxShadow = '0 0 0 5px rgba(231,93,138,.35), 0 12px 28px rgba(194,67,107,.4)';
+}
+</script>
+</body>
+</html>
