@@ -401,3 +401,6 @@ body.is-usd .pack-bn{display:inline-flex;justify-content:center}
 .bn-copy{padding:8px 18px}
 .bn-steps{margin:0 0 14px;padding-inline-start:20px;color:var(--dim);font-size:.9rem;line-height:1.8}
 #bnModal .ip-card{max-height:92vh;overflow-y:auto}
+.bn-qr{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px;color:var(--dim);font-size:.9rem}
+.bn-qr img{width:190px;height:190px;border-radius:12px;background:#fff}
+@media (max-width:480px){.bn-qr img{width:160px;height:160px}}
