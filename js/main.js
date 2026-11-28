@@ -14,32 +14,6 @@
   if(any || Object.values(PAYMOB_LINKS).some(v => (v || '').trim())) document.body.classList.add('has-cards');
 })();
 
-/* بناء الريلز مع إخفاء اللي لسه مش متاح */
-(function buildReels(){
-  const row = document.getElementById('reelsRow');
-  if(!row) return;
-  REELS.forEach(r => {
-    const card = document.createElement('div');
-    card.className = 'reel tilt-card';
-    card.innerHTML =
-      '<video playsinline loop preload="metadata" muted src="' + r.src + '" poster="' + r.src.replace('.mp4','.jpg') + '"></video>' +
-      '<button class="reel-play" aria-label="تشغيل">▶</button>' +
-      (r.title ? '<div class="reel-title">' + r.title + '</div>' : '');
-    const video = card.querySelector('video');
-    const playBtn = card.querySelector('.reel-play');
-    video.addEventListener('error', () => card.remove(), true);
-    playBtn.addEventListener('click', () => {
-      document.querySelectorAll('.reel.playing video').forEach(v => { if(v !== video){ v.pause(); v.closest('.reel').classList.remove('playing'); }});
-      video.play();
-      card.classList.add('playing');
-    });
-    video.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
-    video.addEventListener('pause', () => card.classList.remove('playing'));
-    video.addEventListener('play',  () => card.classList.add('playing'));
-    row.appendChild(card);
-  });
-})();
-
 /* أحدث أعمالنا: FEATURED_VIDEOS من config.js (بحد أقصى 4، الأحدث أولاً) */
 (function buildFeatured(){
   const row = document.getElementById('featuredRow');

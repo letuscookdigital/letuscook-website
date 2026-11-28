@@ -22,20 +22,6 @@ const PAYMOB_LINKS = {
   pro: '',
   full: ''
 };
-/* ===== قائمة الفيديوهات (بتتملي من مجلد assets/videos) ===== */
-const REELS = [
-  { src: 'assets/videos/01.mp4', title: '' },
-  { src: 'assets/videos/02.mp4', title: '' },
-  { src: 'assets/videos/03.mp4', title: '' },
-  { src: 'assets/videos/04.mp4', title: '' },
-  { src: 'assets/videos/05.mp4', title: '' },
-  { src: 'assets/videos/10.mp4', title: '' },
-  { src: 'assets/videos/11.mp4', title: '' },
-  { src: 'assets/videos/12.mp4', title: '' },
-  { src: 'assets/videos/13.mp4', title: '' },
-  { src: 'assets/videos/14.mp4', title: '' },
-];
-
 
 /* ===== أحدث أعمالنا (صفحة شغلنا) =====
    أقوى وأحدث الفيديوهات بس، بحد أقصى 4، من الأحدث للأقدم.
