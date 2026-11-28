@@ -210,9 +210,10 @@
   /* تعتيم الخلفية بعد قسم الواجهة لتحسين القراءة */
   addEventListener('scroll', () => {
     const fade = Math.min(1, scrollY / (innerHeight * .8));
-    canvas.style.opacity = 1 - fade * .78;
+    canvas.style.opacity = .42 - fade * .22;
   }, {passive:true});
 
+  canvas.style.opacity = .42;
   const clock = new THREE.Clock();
   let visible = true;
   new IntersectionObserver(en => visible = en[0].isIntersecting, {threshold:0}).observe(document.getElementById('hero'));
