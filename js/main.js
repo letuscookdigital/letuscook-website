@@ -340,6 +340,40 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
     bars.forEach(draw); renderPrices();
     if(typeof window.__renderMsg === 'function') window.__renderMsg();
     document.dispatchEvent(new Event('promochange'));
+    if(code) celebrate();
+  }
+
+  /* تأثير التفعيل: كونفيتي خفيف + وهج (من غير مكتبات) */
+  function celebrate(){
+    document.querySelectorAll('.promo-bar, .pack-price-new').forEach(el => { el.classList.remove('promo-burst'); void el.offsetWidth; el.classList.add('promo-burst'); });
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = document.createElement('canvas');
+    cv.className = 'promo-confetti';
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    document.body.appendChild(cv);
+    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    const colors = ['#FF5500','#FFB800','#FFD34D','#C084FC','#22C55E','#ffffff'];
+    const n = W < 600 ? 70 : 120;
+    const ox = W / 2, oy = Math.min(H * 0.35, 260);
+    const ps = Array.from({length:n}, () => {
+      const ang = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9;
+      return {x:ox, y:oy, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp - 5, g:.28 + Math.random()*.12, s:5 + Math.random()*6, r:Math.random()*6, vr:(Math.random()-.5)*.3, c:colors[(Math.random()*colors.length)|0], life:1};
+    });
+    const t0 = performance.now();
+    const step = t => {
+      const el = t - t0;
+      ctx.clearRect(0, 0, W, H);
+      ps.forEach(p => {
+        p.vy += p.g; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        p.life = Math.max(0, 1 - el / 1800);
+        ctx.save(); ctx.globalAlpha = p.life; ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.s/2, -p.s/3, p.s, p.s*.6); ctx.restore();
+      });
+      if(el < 1800) requestAnimationFrame(step); else cv.remove();
+    };
+    requestAnimationFrame(step);
   }
   const toggle = document.querySelector('.currency-toggle');
   if(toggle){ const host = document.createElement('div'); host.className = 'promo-host'; toggle.insertAdjacentElement('afterend', host); draw(makeBox(host, true)); }

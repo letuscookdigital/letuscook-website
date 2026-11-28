@@ -443,3 +443,10 @@ body.has-cards .pm-secure.card-badge{display:block}
 .pack-price-new{font-size:2.8rem;font-weight:900;color:#FFD34D;text-shadow:0 0 22px rgba(255,184,0,.6);line-height:1.1;margin-bottom:8px}
 .pack-price-new small{font-size:1rem;color:var(--dim);text-shadow:none}
 .promo-flag{display:inline-block;font-size:.8rem;font-weight:800;background:linear-gradient(135deg,var(--fire),#ff7a00);color:#fff;padding:4px 10px;border-radius:999px;vertical-align:middle;text-shadow:none}
+
+.promo-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
+@keyframes promoBurst{0%{box-shadow:0 0 0 0 rgba(255,184,0,.75);transform:scale(.96)}45%{box-shadow:0 0 38px 10px rgba(255,184,0,.55);transform:scale(1.04)}100%{box-shadow:0 0 0 0 rgba(255,184,0,0);transform:scale(1)}}
+.promo-bar.promo-burst{animation:promoBurst .9s ease-out}
+@keyframes promoPrice{0%{opacity:0;transform:translateY(10px) scale(.85);filter:brightness(2)}60%{opacity:1;transform:scale(1.08)}100%{transform:none;filter:none}}
+.pack-price-new.promo-burst{animation:promoPrice .8s ease-out}
+@media (prefers-reduced-motion:reduce){.promo-burst{animation:none!important}}
