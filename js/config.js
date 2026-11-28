@@ -37,10 +37,12 @@ const REELS = [
 ];
 
 
-/* ===== فيديوهات دراسة الحالة (صفحة شغلنا) =====
-   كل عنصر: { src:'assets/videos/x.mp4', poster:'assets/videos/x.jpg', title:'...', desc:'...' }
-   وهي فاضية: القسم مخفي. */
-const CASE_STUDIES = [
-  { src:'assets/videos/case-security-cameras.mp4', poster:'assets/videos/case-security-cameras.jpg', title:'موقع شركة كاميرات مراقبة وأنظمة أمنية — تصميم وتنفيذ كامل', desc:'' },
-  { src:'assets/videos/case-content-creator.mp4', poster:'assets/videos/case-content-creator.jpg', title:'موقع وبورتفوليو صانعة محتوى وإنفلوانسر — هوية وتجربة مستخدم عصرية', desc:'' },
+/* ===== أحدث أعمالنا (صفحة شغلنا) =====
+   أقوى وأحدث الفيديوهات بس، بحد أقصى 4، من الأحدث للأقدم.
+   لإضافة فيديو أحدث: حط الملف في assets/videos وزوّد سطر جديد في أول القايمة.
+   الشارة (badge) بتظهر فوق الفيديو. سيبها '' لو مش عايزها.
+   لو بدلت فيديو قديم: امسح ملفه (mp4 و jpg) من assets/videos. */
+const FEATURED_VIDEOS = [
+  { title:'موقع شركة كاميرات مراقبة وأنظمة أمنية — تصميم وتنفيذ كامل', category:'كاميرات مراقبة وأنظمة أمنية', src:'assets/videos/case-security-cameras.mp4', poster:'assets/videos/case-security-cameras.jpg', badge:'أحدث أعمالنا 🔥' },
+  { title:'موقع وبورتفوليو صانعة محتوى وإنفلوانسر — هوية وتجربة مستخدم عصرية', category:'صانعة محتوى وإنفلوانسر', src:'assets/videos/case-content-creator.mp4', poster:'assets/videos/case-content-creator.jpg', badge:'' },
 ];

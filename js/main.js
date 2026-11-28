@@ -40,22 +40,22 @@
   });
 })();
 
-/* فيديوهات دراسة الحالة (بتظهر بس لما تتملي CASE_STUDIES) */
-(function buildCases(){
-  const host = document.getElementById('casesSection'), row = document.getElementById('casesRow');
-  if(!host || !row || typeof CASE_STUDIES === 'undefined' || !CASE_STUDIES.length) return;
-  host.hidden = false;
-  CASE_STUDIES.forEach(c => {
+/* أحدث أعمالنا: FEATURED_VIDEOS من config.js (بحد أقصى 4، الأحدث أولاً) */
+(function buildFeatured(){
+  const row = document.getElementById('featuredRow');
+  if(!row || typeof FEATURED_VIDEOS === 'undefined') return;
+  FEATURED_VIDEOS.slice(0,4).forEach(c => {
     const card = document.createElement('div');
     card.className = 'case glass tilt-card';
+    if(c.badge){ const bd = document.createElement('span'); bd.className = 'case-badge'; bd.textContent = c.badge; card.appendChild(bd); }
     const v = document.createElement('video');
-    v.controls = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = "metadata";
+    v.controls = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'metadata';
     if(c.poster) v.poster = c.poster;
     v.src = c.src;
     v.addEventListener('error', () => card.remove(), true);
     card.appendChild(v);
+    if(c.category){ const t = document.createElement('div'); t.className = 'case-cat'; t.textContent = c.category; card.appendChild(t); }
     if(c.title){ const h = document.createElement('h3'); h.textContent = c.title; card.appendChild(h); }
-    if(c.desc){ const p = document.createElement('p'); p.textContent = c.desc; card.appendChild(p); }
     row.appendChild(card);
   });
 })();

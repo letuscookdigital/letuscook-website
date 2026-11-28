@@ -490,7 +490,9 @@ body.waitlist-on.page-index .hero{padding-top:50px}
 @media (max-width:520px){.gate-grid{grid-template-columns:1fr}}
 /* دراسة الحالة */
 .cases-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:50px}
-.case{padding:14px;border-radius:20px}
+.case{padding:14px;border-radius:20px;position:relative;max-width:420px;margin-inline:auto;width:100%}
+.case-badge{position:absolute;top:24px;right:24px;z-index:3;background:linear-gradient(90deg,#FF5500,#FFB800);color:#07070B;font-weight:800;font-size:.95rem;padding:6px 16px;border-radius:30px;box-shadow:0 6px 24px rgba(255,85,0,.45)}
+.case-cat{margin:12px 6px 0;color:var(--gold);font-weight:700;font-size:.9rem}
 .case video{width:100%;border-radius:14px;background:#000;display:block}
 .case h3{margin:12px 6px 4px;font-weight:800}
 .case p{margin:0 6px 6px;color:var(--dim);font-size:.95rem}
