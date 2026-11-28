@@ -14,7 +14,8 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;background:var(--blush);c
 .wrap{max-width:480px;margin:0 auto;padding:0 20px}
 /* Navbar */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid #F7E4EA;display:flex;align-items:center;gap:10px;padding:10px 14px}
-.nav .mark{width:36px;height:36px;flex:0 0 36px;background:linear-gradient(135deg,var(--pink),var(--pink-deep));border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.nav .mark{width:36px;height:36px;flex:0 0 36px;background:#fff;border-radius:50%;overflow:hidden;box-shadow:0 2px 8px rgba(194,67,107,.18)}
+.nav .mark img{width:100%;height:100%;object-fit:cover}
 .nav .name{font-weight:900;font-size:13px;color:var(--plum);white-space:nowrap}
 @media (max-width:430px){.nav .name{display:none}}
 .nav .links{display:flex;gap:6px;margin-right:auto;overflow-x:auto}
@@ -25,7 +26,8 @@ body{font-family:'Cairo','Noto Sans Arabic',sans-serif;background:var(--blush);c
 .hero{background:linear-gradient(160deg,#FBE3EC 0%,#F7C9D9 45%,#EF9DBB 100%);padding:40px 0 40px;text-align:center;border-radius:0 0 40px 40px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;bottom:-70px;left:-70px;width:210px;height:210px;background:rgba(255,255,255,.35);border-radius:50%}
 .hero::before{content:"";position:absolute;top:-50px;right:-50px;width:160px;height:160px;background:rgba(255,255,255,.28);border-radius:50%}
-.logo-badge{width:84px;height:84px;margin:0 auto 14px;background:var(--white);border-radius:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(194,67,107,.25);position:relative;z-index:1;font-size:44px;font-weight:900;color:var(--pink-deep)}
+.logo-badge{width:84px;height:84px;margin:0 auto 14px;background:var(--white);border-radius:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(194,67,107,.25);position:relative;z-index:1;font-size:44px;font-weight:900;color:var(--pink-deep);overflow:hidden;border-radius:50%}
+.logo-badge img{width:100%;height:100%;object-fit:cover}
 .hero h1{font-size:30px;font-weight:900;color:var(--plum);position:relative;z-index:1}
 .hero .en{font-size:13px;letter-spacing:3px;color:var(--pink-deep);font-weight:700;position:relative;z-index:1}
 .hero p.tag{font-size:16.5px;font-weight:700;color:var(--pink-deep);margin-top:8px;position:relative;z-index:1}
@@ -88,7 +90,7 @@ footer .demo{display:inline-block;margin-top:8px;background:#F7E4EA;color:var(--
 </head>
 <body>
 <nav class="nav">
-  <div class="mark">ف</div>
+  <div class="mark"><img src="assets/flamingo-logo.jpg" alt="لوجو فلامنجو"></div>
   <div class="name">فلامنجو سكين كلينيك</div>
   <div class="links">
     <a href="demo-clinic.html">الرئيسية</a>
@@ -124,7 +126,7 @@ footer .demo{display:inline-block;margin-top:8px;background:#F7E4EA;color:var(--
     <p class="sub">قريبين منك أينما كنت</p>
     <div class="branch">
       <b>فرع التجمع الخامس</b>
-      <p>إليجانتري مول — عيادة L16، القاهرة الجديدة<br>مواعيد العمل: يومياً من 11 صباحاً حتى 9 مساءً</p>
+      <p>إليجانتري مول — شارع عمر بن عبد العزيز، الدور الأرضي، عيادة L16<br>مواعيد العمل: يومياً من 11 صباحاً حتى 9 مساءً</p>
       <div class="btns">
         <a class="s-btn pink" href="demo-clinic-booking.html">احجز في الفرع</a>
         <a class="s-btn ghost" href="https://www.google.com/maps/search/Elegantri+Mall+New+Cairo" target="_blank" rel="noopener">الاتجاهات</a>
