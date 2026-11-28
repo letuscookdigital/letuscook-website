@@ -333,3 +333,56 @@ header,section,footer{position:relative;z-index:2}
 .chip-pp{background:#fff;color:#003087;font-style:italic}
 .pm-secure{color:var(--gold);font-weight:700;font-size:.9rem}
 .footer-secure{color:var(--dim);font-size:.85rem;margin-top:6px}
+
+/* ===== InstaPay: زر + مودال ===== */
+.btn-instapay{
+  background:linear-gradient(135deg,#6C2BD9,#A855F7 55%,#C084FC);
+  color:#fff;box-shadow:0 12px 34px rgba(124,58,237,.45);
+}
+.btn-instapay:hover{box-shadow:0 18px 44px rgba(124,58,237,.6);transform:translateY(-2px)}
+.chip-instapay{
+  background:linear-gradient(135deg,#6C2BD9,#A855F7);color:#fff;font-weight:800;
+  padding:8px 20px;border-radius:12px;letter-spacing:.3px;
+}
+.ip-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px}
+.ip-modal.open{display:flex}
+.ip-backdrop{position:absolute;inset:0;background:rgba(4,4,8,.78);backdrop-filter:blur(6px)}
+.ip-card{
+  position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;padding:26px 22px 22px;
+  border-radius:26px;border:1px solid rgba(168,85,247,.35);text-align:center;
+  box-shadow:0 30px 90px rgba(108,43,217,.35);animation:ipIn .28s ease;
+}
+@keyframes ipIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.ip-close{
+  position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.08);
+  border:1px solid var(--glass-brd);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;
+}
+.ip-badge{
+  display:inline-block;background:linear-gradient(135deg,#6C2BD9,#A855F7);color:#fff;font-weight:800;
+  padding:5px 16px;border-radius:999px;font-size:.82rem;margin-bottom:12px;
+}
+.ip-card h3{font-size:1.45rem;font-weight:900;margin-bottom:4px}
+.ip-sub{color:var(--dim);font-size:.95rem;margin-bottom:14px}
+.ip-amount{font-size:2.5rem;font-weight:900;color:#C084FC;line-height:1.1;margin-bottom:16px}
+.ip-amount small{font-size:1rem;color:var(--dim);font-weight:700}
+.ip-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ip-opt{
+  background:rgba(255,255,255,.04);border:1px solid var(--glass-brd);border-radius:16px;
+  padding:12px 8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;
+  transition:border-color .2s,background .2s;
+}
+.ip-opt .ip-opt-t{font-weight:800;font-size:.9rem}
+.ip-opt .ip-opt-a{font-size:.85rem;color:var(--dim)}
+.ip-opt.active{border-color:#A855F7;background:rgba(168,85,247,.16)}
+.ip-opt.active .ip-opt-a{color:#E9D5FF}
+.ip-go{width:100%;justify-content:center;margin-bottom:18px}
+.ip-after{border-top:1px solid var(--glass-brd);padding-top:16px}
+.ip-after p{font-size:.9rem;color:var(--dim);margin-bottom:10px}
+.ip-after-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ip-after-btns .btn{flex:1 1 45%;justify-content:center}
+@media (max-width:480px){.ip-opts{grid-template-columns:1fr}.ip-amount{font-size:2.1rem}}
+@media (max-width:480px){
+  .ip-after-btns{flex-direction:column}
+  .ip-after-btns .btn{flex:1 1 100%;width:100%}
+  .ip-go{font-size:.95rem;padding-inline:12px}
+}

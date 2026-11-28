@@ -203,7 +203,8 @@
         </ul>
         <div class="pack-time">⏱ التسليم: 48–72 ساعة عمل</div>
         <div class="pack-actions">
-          <button class="btn btn-fire pack-btn" type="button" data-pack="باقة بداية">احجز الباقة عبر الرسائل 🚀</button>
+          <button class="btn btn-instapay pack-ip" type="button" data-pack="باقة بداية" data-full="8,900" data-half="4,450">الدفع عبر InstaPay ⚡</button>
+          <button class="btn btn-ghost pack-btn" type="button" data-pack="باقة بداية">أو احجز عبر الرسائل 🚀</button>
         </div>
       </div>
 
@@ -224,7 +225,8 @@
         </ul>
         <div class="pack-time">⏱ التسليم: 5–7 أيام عمل</div>
         <div class="pack-actions">
-          <button class="btn btn-fire pack-btn" type="button" data-pack="باقة احتراف">احجز الباقة عبر الرسائل 🚀</button>
+          <button class="btn btn-instapay pack-ip" type="button" data-pack="باقة احتراف" data-full="16,900" data-half="8,450">الدفع عبر InstaPay ⚡</button>
+          <button class="btn btn-ghost pack-btn" type="button" data-pack="باقة احتراف">أو احجز عبر الرسائل 🚀</button>
         </div>
       </div>
 
@@ -244,12 +246,21 @@
         </ul>
         <div class="pack-time">⏱ التسليم: 7–12 يوم عمل</div>
         <div class="pack-actions">
-          <button class="btn btn-fire pack-btn" type="button" data-pack="باقة براند كامل">احجز الباقة عبر الرسائل 🚀</button>
+          <button class="btn btn-instapay pack-ip" type="button" data-pack="باقة براند كامل" data-full="29,900" data-half="14,950">الدفع عبر InstaPay ⚡</button>
+          <button class="btn btn-ghost pack-btn" type="button" data-pack="باقة براند كامل">أو احجز عبر الرسائل 🚀</button>
         </div>
       </div>
 
     </div>
-    <p class="pay-note glass tilt-card">الدفع بنتفق عليه بعد ما نستلم البريف: 50% مقدم لبدء التنفيذ و50% عند الاستلام، وبنسهل عليك الطريقة اللي تناسبك — شغلنا تأسيس وتسليم متكامل مع إمكانية إضافة بوت رد تلقائي ذكي.</p>
+    <p class="pay-note glass tilt-card">الدفع بنتفق عليه بعد ما نستلم البريف: 50% مقدم لبدء التنفيذ و50% عند الاستلام — والدفع متاح عبر InstaPay أو بالطريقة اللي تناسبك.</p>
+
+    <div class="pay-methods glass tilt-card">
+      <span class="pm-label">طريقة الدفع المتاحة</span>
+      <div class="pm-icons">
+        <span class="pm-chip chip-instapay">InstaPay</span>
+      </div>
+      <div class="pm-secure">التحويل بيتم من تطبيق InstaPay مباشرة، وبعد التحويل بنستلم صورة الإيصال وبنبدأ فوراً.</div>
+    </div>
 
   </div>
 </section>
@@ -315,8 +326,44 @@
   </div>
 </footer>
 
+<!-- مودال الدفع عبر InstaPay -->
+<div class="ip-modal" id="ipModal" aria-hidden="true">
+  <div class="ip-backdrop" data-close></div>
+  <div class="ip-card glass-heavy" role="dialog" aria-modal="true" aria-labelledby="ipTitle">
+    <button class="ip-close" type="button" aria-label="إغلاق" data-close>✕</button>
+    <div class="ip-badge">InstaPay ⚡</div>
+    <h3 id="ipTitle">الدفع عبر InstaPay</h3>
+    <p class="ip-sub" id="ipPackName">باقة احتراف</p>
+
+    <div class="ip-amount" id="ipAmount">16,900 <small>ج.م</small></div>
+
+    <div class="ip-opts" role="group" aria-label="اختر طريقة الدفع">
+      <button class="ip-opt active" type="button" data-ratio="half">
+        <span class="ip-opt-t">50% مقدم</span>
+        <span class="ip-opt-a" id="ipHalf">8,450 ج.م</span>
+      </button>
+      <button class="ip-opt" type="button" data-ratio="full">
+        <span class="ip-opt-t">100% كامل</span>
+        <span class="ip-opt-a" id="ipFull">16,900 ج.م</span>
+      </button>
+    </div>
+
+    <a class="btn btn-instapay ip-go" id="ipGo" href="#" target="_blank" rel="noopener">فتح تطبيق InstaPay للتحويل الآن ⚡</a>
+
+    <div class="ip-after">
+      <p>بعد ما تحوّل، ابعتلنا صورة الإيصال مع اسم مشروعك 👇</p>
+      <div class="ip-after-btns">
+        <a class="btn btn-ig" id="ipIg" href="https://www.instagram.com/letuscook.digital/" target="_blank" rel="noopener">تأكيد عبر إنستجرام 📸</a>
+        <a class="btn btn-fb" id="ipFb" href="https://www.facebook.com/profile.php?id=61596886386514" target="_blank" rel="noopener">تأكيد عبر ماسنجر 💬</a>
+      </div>
+    </div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script src="js/hero3d.js"></script>
 <script src="js/main.js"></script>
+
+  </div>
+</div>
+
 </body>
 </html>

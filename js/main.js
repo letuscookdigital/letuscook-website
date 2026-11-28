@@ -169,3 +169,41 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   btns.forEach(b => b.addEventListener('click', () => setCur(b.dataset.cur)));
 })();
 
+
+/* ===== مودال الدفع عبر InstaPay ===== */
+(function(){
+  const modal = document.getElementById('ipModal');
+  if(!modal) return;
+  const INSTAPAY_URL = 'https://ipn.eg/S/mo3geza002/instapay/4DHHw2';
+  const nameEl = document.getElementById('ipPackName');
+  const amountEl = document.getElementById('ipAmount');
+  const halfEl = document.getElementById('ipHalf');
+  const fullEl = document.getElementById('ipFull');
+  const goEl = document.getElementById('ipGo');
+  let cur = {full:'0', half:'0'};
+  const setRatio = r => {
+    modal.querySelectorAll('.ip-opt').forEach(b => b.classList.toggle('active', b.dataset.ratio === r));
+    const val = r === 'half' ? cur.half : cur.full;
+    amountEl.innerHTML = val + ' <small>ج.م</small>';
+  };
+  const open = btn => {
+    cur = {full: btn.dataset.full, half: btn.dataset.half};
+    nameEl.textContent = btn.dataset.pack;
+    halfEl.textContent = cur.half + ' ج.م';
+    fullEl.textContent = cur.full + ' ج.م';
+    goEl.href = INSTAPAY_URL;
+    setRatio('half');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  };
+  const close = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  };
+  document.querySelectorAll('.pack-ip').forEach(b => b.addEventListener('click', () => open(b)));
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  modal.querySelectorAll('.ip-opt').forEach(b => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+})();
