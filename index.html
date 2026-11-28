@@ -204,6 +204,7 @@
         <div class="pack-time">⏱ التسليم: 48–72 ساعة عمل</div>
         <div class="pack-actions">
           <button class="btn btn-instapay pack-ip" type="button" data-pack="باقة بداية" data-full="8,900" data-half="4,450">الدفع عبر InstaPay ⚡</button>
+          <button class="btn btn-binance pack-bn" type="button" data-pack="باقة بداية" data-full="165" data-half="82.5">الدفع عبر Binance Pay (USDT) ⚡</button>
           <button class="btn btn-ghost pack-btn" type="button" data-pack="باقة بداية">أو احجز عبر الرسائل 🚀</button>
         </div>
       </div>
@@ -226,6 +227,7 @@
         <div class="pack-time">⏱ التسليم: 5–7 أيام عمل</div>
         <div class="pack-actions">
           <button class="btn btn-instapay pack-ip" type="button" data-pack="باقة احتراف" data-full="16,900" data-half="8,450">الدفع عبر InstaPay ⚡</button>
+          <button class="btn btn-binance pack-bn" type="button" data-pack="باقة احتراف" data-full="310" data-half="155">الدفع عبر Binance Pay (USDT) ⚡</button>
           <button class="btn btn-ghost pack-btn" type="button" data-pack="باقة احتراف">أو احجز عبر الرسائل 🚀</button>
         </div>
       </div>
@@ -247,6 +249,7 @@
         <div class="pack-time">⏱ التسليم: 7–12 يوم عمل</div>
         <div class="pack-actions">
           <button class="btn btn-instapay pack-ip" type="button" data-pack="باقة براند كامل" data-full="29,900" data-half="14,950">الدفع عبر InstaPay ⚡</button>
+          <button class="btn btn-binance pack-bn" type="button" data-pack="باقة براند كامل" data-full="545" data-half="272.5">الدفع عبر Binance Pay (USDT) ⚡</button>
           <button class="btn btn-ghost pack-btn" type="button" data-pack="باقة براند كامل">أو احجز عبر الرسائل 🚀</button>
         </div>
       </div>
@@ -357,6 +360,38 @@
         <a class="btn btn-fb" id="ipFb" href="https://www.facebook.com/profile.php?id=61596886386514" target="_blank" rel="noopener">تأكيد عبر ماسنجر 💬</a>
       </div>
     </div>
+
+<!-- مودال الدفع عبر Binance Pay -->
+<div class="ip-modal" id="bnModal" aria-hidden="true">
+  <div class="ip-backdrop" data-close></div>
+  <div class="ip-card glass-heavy" role="dialog" aria-modal="true" aria-labelledby="bnTitle">
+    <button class="ip-close" type="button" aria-label="إغلاق" data-close>✕</button>
+    <div class="ip-badge bn-badge">Binance Pay ⚡</div>
+    <h3 id="bnTitle">الدفع عبر Binance Pay (USDT) ⚡</h3>
+    <p class="ip-sub" id="bnPackName">باقة احتراف</p>
+    <div class="ip-amount" id="bnAmount">155 <small>USDT</small></div>
+    <div class="ip-opts" role="group" aria-label="اختر طريقة الدفع">
+      <button class="ip-opt active" type="button" data-ratio="half"><span class="ip-opt-t">50% مقدم</span><span class="ip-opt-a" id="bnHalf">155 USDT</span></button>
+      <button class="ip-opt" type="button" data-ratio="full"><span class="ip-opt-t">100% كامل</span><span class="ip-opt-a" id="bnFull">310 USDT</span></button>
+    </div>
+    <div class="bn-id">
+      <span class="bn-id-l">Binance Pay ID</span>
+      <strong id="bnId" dir="ltr">808367101</strong>
+      <button class="btn btn-ghost bn-copy" id="bnCopy" type="button">نسخ الـ ID 📋</button>
+    </div>
+    <ol class="bn-steps">
+      <li>افتح تطبيق Binance واختار Pay ثم Send.</li>
+      <li>حوّل المبلغ بعملة USDT فقط على الـ ID ده.</li>
+      <li>ابعتلنا صورة التحويل مع اسم مشروعك 👇</li>
+    </ol>
+    <div class="ip-after">
+      <div class="ip-after-btns">
+        <a class="btn btn-ig" href="https://www.instagram.com/letuscook.digital/" target="_blank" rel="noopener">تأكيد عبر إنستجرام 📸</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61596886386514" target="_blank" rel="noopener">تأكيد عبر ماسنجر 💬</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script src="js/hero3d.js"></script>

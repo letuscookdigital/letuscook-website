@@ -153,6 +153,7 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   if(!btns.length) return;
   const setCur = cur => {
     btns.forEach(b => b.classList.toggle('active', b.dataset.cur === cur));
+    document.body.classList.toggle('is-usd', cur === 'usd');
     document.querySelectorAll('.price-num').forEach(el => {
       el.textContent = el.dataset[cur] || el.textContent;
     });
@@ -206,4 +207,43 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
   modal.querySelectorAll('.ip-opt').forEach(b => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
   document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+})();
+
+
+/* ===== مودال Binance Pay (USDT) - يظهر في عرض الدولار فقط ===== */
+(function(){
+  const modal = document.getElementById('bnModal');
+  if(!modal) return;
+  const $ = id => document.getElementById(id);
+  let cur = {full:'0', half:'0'};
+  const setRatio = r => {
+    modal.querySelectorAll('.ip-opt').forEach(b => b.classList.toggle('active', b.dataset.ratio === r));
+    $('bnAmount').innerHTML = (r === 'half' ? cur.half : cur.full) + ' <small>USDT</small>';
+  };
+  const open = btn => {
+    cur = {full: btn.dataset.full, half: btn.dataset.half};
+    $('bnPackName').textContent = btn.dataset.pack;
+    $('bnHalf').textContent = cur.half + ' USDT';
+    $('bnFull').textContent = cur.full + ' USDT';
+    $('bnCopy').textContent = 'نسخ الـ ID 📋';
+    setRatio('half');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  };
+  const close = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  };
+  document.querySelectorAll('.pack-bn').forEach(b => b.addEventListener('click', () => open(b)));
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  modal.querySelectorAll('.ip-opt').forEach(b => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+  $('bnCopy').addEventListener('click', () => {
+    const id = $('bnId').textContent.trim();
+    const done = () => { $('bnCopy').textContent = 'تم النسخ ✅'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(done, done);
+    else { const t=document.createElement('textarea'); t.value=id; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
+  });
 })();
