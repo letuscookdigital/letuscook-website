@@ -450,3 +450,15 @@ body.has-cards .pm-secure.card-badge{display:block}
 @keyframes promoPrice{0%{opacity:0;transform:translateY(10px) scale(.85);filter:brightness(2)}60%{opacity:1;transform:scale(1.08)}100%{transform:none;filter:none}}
 .pack-price-new.promo-burst{animation:promoPrice .8s ease-out}
 @media (prefers-reduced-motion:reduce){.promo-burst{animation:none!important}}
+
+.wl-banner{text-align:center;font-weight:800;color:#fff}
+.wl-top{position:relative;z-index:5;margin-top:68px;padding:10px 16px;font-size:.92rem;background:linear-gradient(90deg,rgba(255,85,0,.85),rgba(255,184,0,.85));color:#1b0f00}
+.wl-pack{max-width:760px;margin:0 auto 22px;padding:14px 18px;border-radius:16px;border-color:rgba(255,184,0,.5);color:#FFD34D}
+body.waitlist-on .pack-ip,body.waitlist-on .pack-bn,body.waitlist-on .btn-card,body.waitlist-on .pay-note,body.waitlist-on .pay-methods,body.waitlist-on .footer-pay{display:none!important}
+.btn-waitlist{background:linear-gradient(135deg,var(--fire),#ff7a00);color:#fff;font-weight:800;justify-content:center}
+.wl-form{display:grid;gap:12px;text-align:start}
+.wl-form label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+.wl-form input[type=text],.wl-form select{background:rgba(255,255,255,.07);border:1px solid var(--glass-brd);color:#fff;border-radius:12px;padding:10px 12px;font:inherit}
+.wl-form select option{color:#111}
+.wl-submit{width:100%;justify-content:center}
+.wl-ok{padding:18px;border-radius:14px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#86efac;font-weight:800;line-height:1.8}

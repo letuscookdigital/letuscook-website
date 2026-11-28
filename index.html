@@ -404,6 +404,32 @@
   </div>
 </div>
 
+<!-- مودال قائمة الانتظار (بيشتغل بس لما WAITLIST_MODE = true) -->
+<div class="ip-modal" id="wlModal" aria-hidden="true">
+  <div class="ip-backdrop" data-close></div>
+  <div class="ip-card glass-heavy" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+    <button class="ip-close" type="button" aria-label="إغلاق" data-close>✕</button>
+    <div class="ip-badge">⏳ قائمة الانتظار</div>
+    <h3 id="wlTitle">سجّل في قائمة الانتظار</h3>
+    <p class="ip-sub">من غير أي مقدم دلوقتي. مكانك بيتحفظ بأولوية للدفعة القادمة.</p>
+    <form id="wlForm" class="wl-form" novalidate>
+      <label>الاسم أو اسم البراند *<input name="name" type="text" required autocomplete="off"></label>
+      <label>مجال المشروع
+        <select name="field"><option>عيادة / مركز طبي</option><option>شركة عقارات</option><option>متجر / براند ملابس</option><option>شركة</option><option>مجال تاني</option></select>
+      </label>
+      <label>الباقة المطلوبة
+        <select name="pack" id="wlPack"><option value="باقة بداية">باقة بداية</option><option value="باقة احتراف" selected>باقة احتراف</option><option value="باقة براند كامل">باقة براند كامل</option></select>
+      </label>
+      <label>يوزرنيم إنستجرام أو رابط حساب فيسبوك للتواصل *<input name="contact" type="text" dir="ltr" placeholder="@username" required autocomplete="off"></label>
+      <label>لو معاك برومو كود اكتبه هنا (اختياري)<input name="promo" id="wlPromo" type="text" dir="ltr" autocomplete="off"></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="promo-err" id="wlErr" hidden></div>
+      <button class="btn promo-btn wl-submit" type="submit">سجّلني في القائمة ⏳</button>
+    </form>
+    <div class="wl-ok" id="wlOk" hidden>تم تسجيلك بنجاح في قائمة الانتظار ✅ مكانك محفوظ بأولوية، وهنتواصل معاك في رسائل السوشيال أول ما نفتح الدفعة الجاية قبل ما تدفع أي مقدم.</div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script src="js/hero3d.js"></script>
 <script src="js/main.js"></script>

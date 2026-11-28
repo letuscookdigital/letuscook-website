@@ -1,3 +1,10 @@
+/* ===== وضع قائمة الانتظار (Waiting List Mode) =====
+   false = الحجز والدفع الطبيعي شغال. true = بنقفل الدفع المباشر ونفتح تسجيل قائمة الانتظار.
+   القائمة سرية: مفيش أي عداد أو رقم بيتعرض للعميل، ومفيش خانة تليفون أو واتساب. */
+const WAITLIST_MODE = false;
+/* مفتاح Web3Forms (بيوصّل الطلبات لإيميل الشركة من غير ما الإيميل يظهر في الموقع) */
+const WAITLIST_FORM_KEY = 'd5baa0ad-e83d-4a53-99e1-a855eb9a674a';
+
 /* ===== أكواد الخصم (Promo Codes) =====
    الصيغة: "الكود": نسبة الخصم. زوّد كود جديد بسطر واحد أو امسح السطر لما العرض يخلص.
    تنبيه: الأكواد ظاهرة لأي حد يفتح ملف الـ JS (مفيش سيرفر). */
@@ -379,4 +386,70 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   if(toggle){ const host = document.createElement('div'); host.className = 'promo-host'; toggle.insertAdjacentElement('afterend', host); draw(makeBox(host, true)); }
   document.querySelectorAll('[data-promo-mini]').forEach(h => draw(makeBox(h, false)));
   document.querySelectorAll('.cur-btn').forEach(b => b.addEventListener('click', renderPrices));
+})();
+
+/* ===== قائمة الانتظار ===== */
+(function(){
+  if(typeof WAITLIST_MODE === 'undefined' || !WAITLIST_MODE) return;
+  document.body.classList.add('waitlist-on');
+  const MSG = '🔥 نظراً للإقبال الكبير، اكتمل عدد مشاريع الدفعة الحالية — سجّل في قائمة الانتظار لحجز أولوية الدفعة القادمة';
+
+  /* شريط التنبيه: أعلى الموقع + فوق الباقات */
+  const mk = cls => { const d = document.createElement('div'); d.className = 'wl-banner ' + cls; d.textContent = MSG; return d; };
+  const header = document.getElementById('siteHeader');
+  if(header) header.insertAdjacentElement('afterend', mk('wl-top'));
+  const toggle = document.querySelector('#packages .currency-toggle');
+  if(toggle) toggle.insertAdjacentElement('beforebegin', mk('wl-pack glass'));
+
+  /* أزرار الباقات تتحول لتسجيل الانتظار */
+  const modal = document.getElementById('wlModal');
+  const form = document.getElementById('wlForm');
+  const packSel = document.getElementById('wlPack');
+  const ok = document.getElementById('wlOk');
+  const err = document.getElementById('wlErr');
+  const open = pack => {
+    if(pack) [...packSel.options].forEach(o => { if(o.value === pack) packSel.value = o.value; });
+    const pr = window.__promo && window.__promo.code;
+    document.getElementById('wlPromo').value = pr || document.getElementById('wlPromo').value;
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+  };
+  const close = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; };
+  document.querySelectorAll('.pack-btn').forEach(old => {
+    const b = old.cloneNode(false);
+    b.className = 'btn btn-waitlist pack-wl'; b.type = 'button'; b.textContent = 'سجّل في قائمة الانتظار ⏳';
+    b.dataset.pack = old.dataset.pack;
+    b.addEventListener('click', () => open(old.dataset.pack));
+    old.replaceWith(b);
+  });
+  modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); err.hidden = true;
+    const v = n => form.elements[n].value.trim();
+    const contact = v('contact');
+    if(!v('name') || !contact){ err.textContent = 'من فضلك املا الاسم ويوزرنيم إنستجرام أو رابط فيسبوك'; err.hidden = false; return; }
+    if(/^[+\d\s()-]{7,}$/.test(contact)){ err.textContent = 'اكتب يوزرنيم إنستجرام أو رابط حساب فيسبوك (مش رقم تليفون)'; err.hidden = false; return; }
+    const promo = v('promo').replace(/\s+/g,'').toUpperCase();
+    const prio = (promo === 'NOGA' || (window.__promo && window.__promo.code === 'NOGA')) ? 'نعم - أولوية خصم 50% (NOGA)' : 'لا';
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    const payload = {
+      access_key: WAITLIST_FORM_KEY,
+      subject: 'قائمة انتظار LetUsCook: ' + v('name'),
+      from_name: 'LetUsCook Waiting List',
+      'الاسم / البراند': v('name'), 'المجال': v('field'), 'الباقة': v('pack'),
+      'تواصل (إنستجرام/فيسبوك)': contact, 'برومو كود': promo || '-', 'أولوية خصم 50%': prio,
+      botcheck: form.elements.botcheck.checked ? 'x' : ''
+    };
+    try{
+      if(!WAITLIST_FORM_KEY) throw new Error('no key');
+      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload)});
+      const j = await r.json();
+      if(!j.success) throw new Error('fail');
+      form.hidden = true; ok.hidden = false;
+    }catch(x){
+      btn.disabled = false;
+      err.textContent = 'حصلت مشكلة في الإرسال. ابعتلنا رسالة على إنستجرام أو فيسبوك ونسجلك فوراً.'; err.hidden = false;
+    }
+  });
 })();
