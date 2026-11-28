@@ -49,7 +49,7 @@
     const card = document.createElement('div');
     card.className = 'case glass tilt-card';
     const v = document.createElement('video');
-    v.controls = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'metadata';
+    v.controls = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = "metadata";
     if(c.poster) v.poster = c.poster;
     v.src = c.src;
     v.addEventListener('error', () => card.remove(), true);

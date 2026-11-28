@@ -40,4 +40,7 @@ const REELS = [
 /* ===== فيديوهات دراسة الحالة (صفحة شغلنا) =====
    كل عنصر: { src:'assets/videos/x.mp4', poster:'assets/videos/x.jpg', title:'...', desc:'...' }
    وهي فاضية: القسم مخفي. */
-const CASE_STUDIES = [];
+const CASE_STUDIES = [
+  { src:'assets/videos/case-security-cameras.mp4', poster:'assets/videos/case-security-cameras.jpg', title:'موقع شركة كاميرات مراقبة وأنظمة أمنية — تصميم وتنفيذ كامل', desc:'' },
+  { src:'assets/videos/case-content-creator.mp4', poster:'assets/videos/case-content-creator.jpg', title:'موقع وبورتفوليو صانعة محتوى وإنفلوانسر — هوية وتجربة مستخدم عصرية', desc:'' },
+];
