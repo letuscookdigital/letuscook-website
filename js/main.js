@@ -2,9 +2,7 @@
    الصيغة: "الكود": نسبة الخصم. زوّد كود جديد بسطر واحد أو امسح السطر لما العرض يخلص.
    تنبيه: الأكواد ظاهرة لأي حد يفتح ملف الـ JS (مفيش سيرفر). */
 const PROMO_CODES = {
-  "COOK50": 50,
-  "TIKTOK50": 50,
-  "FIRST50": 50
+  "NOGA": 50
 };
 
 /* ===== روابط الدفع بالكارت (Paymob) =====
@@ -143,7 +141,7 @@ document.querySelectorAll('.b-tab').forEach(tab => {
   const preview = document.getElementById('msgPreview');
   if(!typeSel) return;
   const build = () =>
-    `أهلاً LetUsCook 👋\nأنا صاحب مشروع: ${typeSel.value}\nوعجبتني ${packSel.value}\nممكن تفاصيل أكتر ونبدأ إمتى؟` + (window.__promo && window.__promo.code ? `\n(مستخدم برومو كود: ${window.__promo.code} - خصم ${window.__promo.pct}%)` : '');
+    `أهلاً LetUsCook 👋\nأنا صاحب مشروع: ${typeSel.value}\nوعجبتني ${packSel.value}\nممكن تفاصيل أكتر ونبدأ إمتى؟` + (window.__promo && window.__promo.code ? `\n🎁 برومو كود مستخدم: ${window.__promo.code} (خصم ${window.__promo.pct}%)` : '');
   const render = () => preview.textContent = build();
   window.__renderMsg = render;
   typeSel.addEventListener('change', render);
@@ -318,7 +316,7 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
     if(p.pct){
       box.classList.add('ok');
       const t = document.createElement('span'); t.className = 'promo-ok';
-      t.textContent = big ? '🎉 مبروك! تم تفعيل خصم ' + p.pct + '% بنجاح (كود: ' + p.code + ')' : '🎟️ كود ' + p.code + ' مفعّل (خصم ' + p.pct + '%)';
+      t.textContent = big ? '🎉 مبروك! تم تفعيل برومو كود ' + p.code + ' — خصم ' + p.pct + '% على جميع الباقات' : '🎟️ ' + p.code + ' (خصم ' + p.pct + '%)';
       const x = document.createElement('button'); x.type = 'button'; x.className = 'promo-x'; x.textContent = 'إلغاء الكود';
       x.addEventListener('click', () => setPromo(null));
       box.append(t, x); return;
@@ -329,7 +327,7 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn promo-btn'; btn.textContent = 'تطبيق الخصم ⚡';
     const err = document.createElement('div'); err.className = 'promo-err'; err.hidden = true; err.textContent = 'الكود غير صحيح أو منتهي الصلاحية';
     const go = () => {
-      const c = inp.value.trim().toUpperCase();
+      const c = inp.value.replace(/\s+/g,'').toUpperCase();
       if(c && Object.prototype.hasOwnProperty.call(PROMO_CODES, c)) setPromo(c); else err.hidden = false;
     };
     btn.addEventListener('click', go);
