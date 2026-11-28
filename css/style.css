@@ -422,3 +422,24 @@ body.has-cards .pm-secure.card-badge{display:block}
 .btn-card{background:linear-gradient(135deg,#1a1f71,#3b82f6);color:#fff;font-weight:800;justify-content:center}
 .footer-pay{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .footer-pay .pm-chip{padding:6px 14px;font-size:.85rem;border-radius:10px}
+
+.promo-host{display:flex;justify-content:center;margin:0 auto 28px;padding:0 14px}
+.promo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:18px;max-width:640px;width:100%}
+.promo-label{font-weight:800}
+.promo-input{background:rgba(255,255,255,.07);border:1px solid var(--glass-brd);color:#fff;border-radius:12px;padding:10px 14px;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;min-width:150px;flex:1 1 150px;max-width:240px;text-align:center}
+.promo-input:focus{outline:none;border-color:var(--fire)}
+.promo-btn{background:linear-gradient(135deg,var(--fire),#ff7a00);color:#fff;font-weight:800;padding:10px 20px;border:0;border-radius:12px;cursor:pointer}
+.promo-err{flex:1 1 100%;text-align:center;color:#ff6b6b;font-weight:700;font-size:.92rem}
+.promo-bar.ok{border-color:rgba(255,184,0,.5);background:linear-gradient(135deg,rgba(34,197,94,.15),rgba(255,184,0,.14))}
+.promo-ok{font-weight:800;color:#86efac}
+.promo-x{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem;cursor:pointer}
+.promo-mini{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;padding:10px;border:1px dashed var(--glass-brd);border-radius:14px;font-size:.9rem}
+.promo-mini .promo-input{min-width:110px;padding:7px 10px;font-size:.9rem}
+.promo-mini .promo-btn{padding:7px 14px;font-size:.88rem}
+.promo-mini.ok{border-color:rgba(255,184,0,.5)}
+.promo-mini .promo-ok{font-size:.9rem}
+.pack-price.struck{font-size:1.4rem;color:var(--dim);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#ff5d5d}
+.pack-price.struck small{color:var(--dim)}
+.pack-price-new{font-size:2.8rem;font-weight:900;color:#FFD34D;text-shadow:0 0 22px rgba(255,184,0,.6);line-height:1.1;margin-bottom:8px}
+.pack-price-new small{font-size:1rem;color:var(--dim);text-shadow:none}
+.promo-flag{display:inline-block;font-size:.8rem;font-weight:800;background:linear-gradient(135deg,var(--fire),#ff7a00);color:#fff;padding:4px 10px;border-radius:999px;vertical-align:middle;text-shadow:none}

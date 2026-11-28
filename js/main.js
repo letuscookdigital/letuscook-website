@@ -1,3 +1,12 @@
+/* ===== أكواد الخصم (Promo Codes) =====
+   الصيغة: "الكود": نسبة الخصم. زوّد كود جديد بسطر واحد أو امسح السطر لما العرض يخلص.
+   تنبيه: الأكواد ظاهرة لأي حد يفتح ملف الـ JS (مفيش سيرفر). */
+const PROMO_CODES = {
+  "COOK50": 50,
+  "TIKTOK50": 50,
+  "FIRST50": 50
+};
+
 /* ===== روابط الدفع بالكارت (Paymob) =====
    املى الروابط هنا لما حساب Paymob يتفعّل. وهي فاضية: مفيش أي زرار أو شعار كروت بيظهر.
    مفاتيح الباقات: starter / pro / full */
@@ -134,7 +143,7 @@ document.querySelectorAll('.b-tab').forEach(tab => {
   const preview = document.getElementById('msgPreview');
   if(!typeSel) return;
   const build = () =>
-    `أهلاً LetUsCook 👋\nأنا صاحب مشروع: ${typeSel.value}\nوعجبتني ${packSel.value}\nممكن تفاصيل أكتر ونبدأ إمتى؟`;
+    `أهلاً LetUsCook 👋\nأنا صاحب مشروع: ${typeSel.value}\nوعجبتني ${packSel.value}\nممكن تفاصيل أكتر ونبدأ إمتى؟` + (window.__promo && window.__promo.code ? `\n(مستخدم برومو كود: ${window.__promo.code} - خصم ${window.__promo.pct}%)` : '');
   const render = () => preview.textContent = build();
   window.__renderMsg = render;
   typeSel.addEventListener('change', render);
@@ -205,14 +214,14 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   const halfEl = document.getElementById('ipHalf');
   const fullEl = document.getElementById('ipFull');
   const goEl = document.getElementById('ipGo');
-  let cur = {full:'0', half:'0'};
+  let cur = {full:'0', half:'0'}; let lastBtn = null;
   const setRatio = r => {
     modal.querySelectorAll('.ip-opt').forEach(b => b.classList.toggle('active', b.dataset.ratio === r));
     const val = r === 'half' ? cur.half : cur.full;
     amountEl.innerHTML = val + ' <small>ج.م</small>';
   };
   const open = btn => {
-    cur = {full: btn.dataset.full, half: btn.dataset.half};
+    lastBtn = btn; cur = {full: window.__promoAdj(btn.dataset.full,false), half: window.__promoAdj(btn.dataset.half,false)};
     nameEl.textContent = btn.dataset.pack;
     halfEl.textContent = cur.half + ' ج.م';
     fullEl.textContent = cur.full + ' ج.م';
@@ -231,6 +240,7 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
   modal.querySelectorAll('.ip-opt').forEach(b => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
   document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+  document.addEventListener('promochange', () => { if(modal.classList.contains('open') && lastBtn){ const r = modal.querySelector('.ip-opt.active').dataset.ratio; open(lastBtn); setRatio(r); } });
 })();
 
 
@@ -239,13 +249,13 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   const modal = document.getElementById('bnModal');
   if(!modal) return;
   const $ = id => document.getElementById(id);
-  let cur = {full:'0', half:'0'};
+  let cur = {full:'0', half:'0'}; let lastBtn = null;
   const setRatio = r => {
     modal.querySelectorAll('.ip-opt').forEach(b => b.classList.toggle('active', b.dataset.ratio === r));
     $('bnAmount').innerHTML = (r === 'half' ? cur.half : cur.full) + ' <small>USDT</small>';
   };
   const open = btn => {
-    cur = {full: btn.dataset.full, half: btn.dataset.half};
+    lastBtn = btn; cur = {full: window.__promoAdj(btn.dataset.full,true), half: window.__promoAdj(btn.dataset.half,true)};
     $('bnPackName').textContent = btn.dataset.pack;
     $('bnHalf').textContent = cur.half + ' USDT';
     $('bnFull').textContent = cur.full + ' USDT';
@@ -264,10 +274,77 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
   modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
   modal.querySelectorAll('.ip-opt').forEach(b => b.addEventListener('click', () => setRatio(b.dataset.ratio)));
   document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+  document.addEventListener('promochange', () => { if(modal.classList.contains('open') && lastBtn){ const r = modal.querySelector('.ip-opt.active').dataset.ratio; open(lastBtn); setRatio(r); } });
   $('bnCopy').addEventListener('click', () => {
     const id = $('bnId').textContent.trim();
     const done = () => { $('bnCopy').textContent = 'تم النسخ ✅'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(done, done);
     else { const t=document.createElement('textarea'); t.value=id; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
   });
+})();
+
+/* ===== نظام البرومو كود ===== */
+(function(){
+  window.__promo = {code:null, pct:0};
+  const num = s => parseFloat(String(s).replace(/,/g,''));
+  const fmt = n => { n = Math.round(n*100)/100; return Number.isInteger(n) ? n.toLocaleString('en-US') : String(n); };
+  window.__promoAdj = str => window.__promo.pct ? fmt(num(str) * (100 - window.__promo.pct) / 100) : str;
+  const isUsd = () => document.body.classList.contains('is-usd');
+
+  const renderPrices = () => {
+    document.querySelectorAll('.pack').forEach(pack => {
+      const priceBox = pack.querySelector('.pack-price'); if(!priceBox) return;
+      let neu = pack.querySelector('.pack-price-new');
+      if(!window.__promo.pct){ priceBox.classList.remove('struck'); if(neu) neu.remove(); return; }
+      const el = priceBox.querySelector('.price-num');
+      const usd = isUsd();
+      const orig = usd ? el.dataset.usd : el.dataset.egp;
+      priceBox.classList.add('struck');
+      if(!neu){ neu = document.createElement('div'); neu.className = 'pack-price-new'; priceBox.insertAdjacentElement('afterend', neu); }
+      neu.innerHTML = '<span class="ppn-num">' + fmt(num(orig) * (100 - window.__promo.pct) / 100) + '</span> <small>' + (usd ? '$' : 'ج.م') + '</small> <span class="promo-flag">خصم ' + window.__promo.pct + '% 🔥</span>';
+    });
+  };
+
+  const bars = [];
+  const makeBox = (host, big) => {
+    host.innerHTML = '';
+    const box = document.createElement('div'); box.className = big ? 'promo-bar glass' : 'promo-mini';
+    host.appendChild(box);
+    const rec = {box, big}; bars.push(rec); return rec;
+  };
+  const draw = ({box, big}) => {
+    const p = window.__promo;
+    box.innerHTML = '';
+    if(p.pct){
+      box.classList.add('ok');
+      const t = document.createElement('span'); t.className = 'promo-ok';
+      t.textContent = big ? '🎉 مبروك! تم تفعيل خصم ' + p.pct + '% بنجاح (كود: ' + p.code + ')' : '🎟️ كود ' + p.code + ' مفعّل (خصم ' + p.pct + '%)';
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'promo-x'; x.textContent = 'إلغاء الكود';
+      x.addEventListener('click', () => setPromo(null));
+      box.append(t, x); return;
+    }
+    box.classList.remove('ok');
+    const lab = document.createElement('span'); lab.className = 'promo-label'; lab.textContent = big ? 'معاك برومو كود؟ 🎁' : 'عندك برومو كود؟';
+    const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'promo-input'; inp.setAttribute('autocomplete','off'); inp.setAttribute('autocapitalize','characters'); inp.setAttribute('aria-label','برومو كود'); inp.dir = 'ltr';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn promo-btn'; btn.textContent = 'تطبيق الخصم ⚡';
+    const err = document.createElement('div'); err.className = 'promo-err'; err.hidden = true; err.textContent = 'الكود غير صحيح أو منتهي الصلاحية';
+    const go = () => {
+      const c = inp.value.trim().toUpperCase();
+      if(c && Object.prototype.hasOwnProperty.call(PROMO_CODES, c)) setPromo(c); else err.hidden = false;
+    };
+    btn.addEventListener('click', go);
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); go(); } });
+    inp.addEventListener('input', () => { err.hidden = true; });
+    box.append(lab, inp, btn, err);
+  };
+  function setPromo(code){
+    window.__promo = code ? {code: code, pct: PROMO_CODES[code]} : {code:null, pct:0};
+    bars.forEach(draw); renderPrices();
+    if(typeof window.__renderMsg === 'function') window.__renderMsg();
+    document.dispatchEvent(new Event('promochange'));
+  }
+  const toggle = document.querySelector('.currency-toggle');
+  if(toggle){ const host = document.createElement('div'); host.className = 'promo-host'; toggle.insertAdjacentElement('afterend', host); draw(makeBox(host, true)); }
+  document.querySelectorAll('[data-promo-mini]').forEach(h => draw(makeBox(h, false)));
+  document.querySelectorAll('.cur-btn').forEach(b => b.addEventListener('click', renderPrices));
 })();
