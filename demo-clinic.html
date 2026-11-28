@@ -234,6 +234,11 @@ form.addEventListener('submit', e => {
   form.style.display = 'none';
   document.getElementById('successBox').style.display = 'block';
 });
+// Expose section offsets for the video renderer
+if (params.get('demo')) {
+  const g = id => Math.round(document.getElementById(id).getBoundingClientRect().top + window.scrollY);
+  document.title = 'H:' + document.body.scrollHeight + ',S:' + g('services') + ',R:' + g('reviews') + ',B:' + g('book');
+}
 // Pre-filled state for the demo video
 if (params.get('demo') === 'filled') {
   document.getElementById('fName').value = 'د. أحمد';
