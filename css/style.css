@@ -416,3 +416,9 @@ body.is-usd .pack-bn{display:inline-flex;justify-content:center}
 .legal-contact{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
 .legal-date{font-size:.85rem}
 .legal-nav{margin-top:16px}
+.card-badge{display:none}
+body.has-cards .card-badge{display:inline-flex}
+body.has-cards .pm-secure.card-badge{display:block}
+.btn-card{background:linear-gradient(135deg,#1a1f71,#3b82f6);color:#fff;font-weight:800;justify-content:center}
+.footer-pay{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.footer-pay .pm-chip{padding:6px 14px;font-size:.85rem;border-radius:10px}

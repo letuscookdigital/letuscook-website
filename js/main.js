@@ -1,3 +1,27 @@
+/* ===== روابط الدفع بالكارت (Paymob) =====
+   املى الروابط هنا لما حساب Paymob يتفعّل. وهي فاضية: مفيش أي زرار أو شعار كروت بيظهر.
+   مفاتيح الباقات: starter / pro / full */
+const PAYMOB_LINKS = {
+  starter: '',
+  pro: '',
+  full: ''
+};
+(function(){
+  const map = {'باقة بداية':'starter','باقة احتراف':'pro','باقة براند كامل':'full'};
+  let any = false;
+  document.querySelectorAll('.pack-actions').forEach(box => {
+    const ip = box.querySelector('.pack-ip'); if(!ip) return;
+    const link = (PAYMOB_LINKS[map[ip.dataset.pack]] || '').trim();
+    if(!link) return;
+    any = true;
+    const a = document.createElement('a');
+    a.className = 'btn btn-card'; a.href = link; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'الدفع بالبطاقة (Visa / Mastercard / Apple Pay) 💳';
+    box.insertBefore(a, ip);
+  });
+  if(any) document.body.classList.add('has-cards');
+})();
+
 /* ===== قائمة الفيديوهات (بتتملي من مجلد assets/videos) ===== */
 const REELS = [
   { src: 'assets/videos/01.mp4', title: '' },
@@ -20,7 +44,7 @@ const REELS = [
     const card = document.createElement('div');
     card.className = 'reel tilt-card';
     card.innerHTML =
-      '<video playsinline loop preload="none" muted src="' + r.src + '" poster="' + r.src.replace('.mp4','.jpg') + '"></video>' +
+      '<video playsinline loop preload="metadata" muted src="' + r.src + '" poster="' + r.src.replace('.mp4','.jpg') + '"></video>' +
       '<button class="reel-play" aria-label="تشغيل">▶</button>' +
       (r.title ? '<div class="reel-title">' + r.title + '</div>' : '');
     const video = card.querySelector('video');
