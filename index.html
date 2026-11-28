@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LetUsCook | بنطبخلك حضورك الرقمي كامل في 48 ساعة</title>
+<meta name="description" content="موقع إلكتروني بدومين خاص + إيميل رسمي باسم شركتك + 4 منصات سوشيال ميديا مترابطة بهوية واحدة.. بدون أي وجع دماغ تقني.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body>
+
+<!-- خلفية ثلاثية الأبعاد -->
+<canvas id="universe"></canvas>
+<div class="grain"></div>
+
+<!-- الهيدر -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#hero">
+      <img src="assets/logo.png" alt="LetUsCook" class="brand-logo" id="brandLogo">
+      <span class="brand-name">LetUs<span>Cook</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#showcase">شغلنا</a>
+      <a href="#compare">قبل وبعد</a>
+      <a href="#previews">نماذج حية</a>
+      <a href="#packages">الباقات</a>
+      <a href="#contact">تواصل معانا</a>
+    </nav>
+    <a href="#contact" class="btn btn-small btn-fire header-cta">ابدأ دلوقتي</a>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- 1. الواجهة الرئيسية -->
+<section class="hero" id="hero">
+  <div class="container hero-inner">
+    <div class="hero-badge glass tilt-card">🔥 تسليم كامل خلال 48 ساعة</div>
+    <h1 class="hero-title">
+      بنطبخلك <span class="grad-fire">حضورك الرقمي</span> كامل..<br>
+      وتستلمه <span class="grad-gold">جاهز في 48 ساعة</span> 🔥
+    </h1>
+    <p class="hero-sub">
+      موقع إلكتروني بدومين خاص + إيميل رسمي باسم شركتك + 4 منصات سوشيال ميديا مترابطة بهوية واحدة..
+      بدون أي وجع دماغ تقني أو عوائق دفع بالدولار.
+    </p>
+    <div class="hero-cta">
+      <a href="#packages" class="btn btn-fire btn-big tilt-card">ابدأ مشروعك الآن 🚀</a>
+      <a href="#showcase" class="btn btn-ghost btn-big tilt-card">شوف شغلنا فيديوهات 🎬</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat glass tilt-card"><b>48</b><span>ساعة تسليم</span></div>
+      <div class="stat glass tilt-card"><b>4</b><span>منصات مترابطة</span></div>
+      <div class="stat glass tilt-card"><b>100%</b><span>ملكك بالكامل</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">اسكرول لتحت ↓</div>
+</section>
+
+<!-- 2. معرض الفيديوهات -->
+<section class="section" id="showcase">
+  <div class="container">
+    <h2 class="section-title">شوف <span class="grad-fire">شغلنا</span> بعينك 🎬</h2>
+    <p class="section-sub">فيديوهات من إنتاجنا لـ LetUsCook.. نفس الجودة اللي هتتطبق على براندك.</p>
+    <div class="reels-row" id="reelsRow">
+      <!-- الفيديوهات بتتبني بالجافاسكريبت -->
+    </div>
+  </div>
+</section>
+
+<!-- 3. قبل / بعد -->
+<section class="section" id="compare">
+  <div class="container">
+    <h2 class="section-title">الفرق اللي <span class="grad-gold">LetUsCook</span> بيعمله</h2>
+    <p class="section-sub">حرّك الفاصل بإيدك وشوف براندك قبل وبعد.</p>
+    <div class="ba-wrap glass-heavy tilt-card" id="baWrap">
+      <!-- بعد -->
+      <div class="ba-side ba-after">
+        <span class="ba-tag tag-after">بعد ✅</span>
+        <div class="mock-site after">
+          <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">www.yourbrand.com</span></div>
+          <div class="mock-body">
+            <div class="mock-logo after-logo"></div>
+            <div class="mock-line w70 after-line"></div>
+            <div class="mock-line w50 after-line"></div>
+            <div class="mock-btns"><span class="mock-btn after-btn"></span><span class="mock-btn after-btn2"></span></div>
+          </div>
+        </div>
+        <ul class="ba-list">
+          <li>موقع احترافي بدومين خاص</li>
+          <li>إيميل رسمي info@yourbrand.com</li>
+          <li>4 حسابات سوشيال متكاملة بهوية واحدة</li>
+          <li>بوت رد تلقائي بيرد على عملائك</li>
+        </ul>
+      </div>
+      <!-- قبل -->
+      <div class="ba-side ba-before" id="baBefore">
+        <span class="ba-tag tag-before">قبل ❌</span>
+        <div class="mock-site before">
+          <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">company2025@gmail.com</span></div>
+          <div class="mock-body">
+            <div class="mock-logo before-logo"></div>
+            <div class="mock-line w60 before-line"></div>
+            <div class="mock-line w40 before-line"></div>
+            <div class="mock-404">404</div>
+          </div>
+        </div>
+        <ul class="ba-list dim">
+          <li>صفحة عشوائية من غير هوية</li>
+          <li>إيميل @gmail.com شكله غير رسمي</li>
+          <li>مفيش موقع إلكتروني أصلاً</li>
+          <li>رسايل العملاء بتتوه</li>
+        </ul>
+      </div>
+      <div class="ba-handle" id="baHandle"><div class="ba-grip">⇆</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. نماذج حية -->
+<section class="section" id="previews">
+  <div class="container">
+    <h2 class="section-title">جرّب <span class="grad-fire">شغلنا</span> بنفسك 👀</h2>
+    <p class="section-sub">3 نماذج حية لمجالات مختلفة.. بدّل بين التبويبات وشوف شكل اللي بنسلمه.</p>
+    <div class="browser-mock glass-heavy" id="browserMock">
+      <div class="browser-top">
+        <div class="browser-dots"><i></i><i></i><i></i></div>
+        <div class="browser-tabs" role="tablist">
+          <button class="b-tab active" data-tab="clinic" role="tab">🦷 عيادة طبية</button>
+          <button class="b-tab" data-tab="realestate" role="tab">🏢 شركة عقارات</button>
+          <button class="b-tab" data-tab="fashion" role="tab">👕 براند ملابس</button>
+        </div>
+      </div>
+      <div class="browser-viewport">
+
+        <div class="b-pane active" id="pane-clinic">
+          <div class="mini-site clinic">
+            <div class="mini-nav"><b>عيادة سمايل كير</b><span>الرئيسية · الأقسام · احجز كشفك</span></div>
+            <div class="mini-hero">
+              <h3>ابتسامتك تستاهل أحسن رعاية</h3>
+              <p>حشو وتقويم وزراعة أسنان بأحدث الأجهزة.. واحجز كشفك أونلاين في دقيقة.</p>
+              <span class="mini-btn">احجز كشفك</span>
+            </div>
+            <div class="mini-cards"><div>تقويم الأسنان</div><div>تبييض بالليزر</div><div>زراعة فورية</div></div>
+          </div>
+        </div>
+
+        <div class="b-pane" id="pane-realestate">
+          <div class="mini-site realestate">
+            <div class="mini-nav"><b>بريميير للعقارات</b><span>الوحدات · المشاريع · تواصل</span></div>
+            <div class="mini-hero">
+              <h3>شقتك الجديدة مكانها هنا</h3>
+              <p>وحدات سكنية وإدارية في أفضل المناطق.. تقسيط مريح وتسليم فوري.</p>
+              <span class="mini-btn">شوف الوحدات المتاحة</span>
+            </div>
+            <div class="mini-cards"><div>شقة 120م²</div><div>فيلا مستقلة</div><div>مكتب إداري</div></div>
+          </div>
+        </div>
+
+        <div class="b-pane" id="pane-fashion">
+          <div class="mini-site fashion">
+            <div class="mini-nav"><b>VOLTA Wear</b><span>الكولكشن · العروض · اطلب</span></div>
+            <div class="mini-hero">
+              <h3>كولكشن الشتاء نزل 🔥</h3>
+              <p>خامات مستوردة وأسعار من المصنع.. اطلب أونلاين والتوصيل لباب البيت.</p>
+              <span class="mini-btn">تسوّق دلوقتي</span>
+            </div>
+            <div class="mini-cards"><div>هوديز</div><div>جاكيتات</div><div>إكسسوارات</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. الباقات -->
+<section class="section" id="packages">
+  <div class="container">
+    <h2 class="section-title">الباقات و<span class="grad-gold">الأسعار</span> واضحة من الأول</h2>
+    <p class="section-sub glass-badge">بدون كريديت كارد دولار — بنسلمك كل حاجة ملكك 100%</p>
+
+    <div class="currency-toggle glass" role="group" aria-label="اختيار العملة">
+      <button class="cur-btn active" data-cur="egp" type="button">🇪🇬 جنيه مصري</button>
+      <button class="cur-btn" data-cur="usd" type="button">🌐 دولار دولي</button>
+    </div>
+
+    <div class="pack-row">
+
+      <div class="pack glass tilt-card">
+        <h3>باقة بداية</h3>
+        <div class="pack-price"><span class="price-num" data-egp="8,900" data-usd="165">8,900</span> <small class="price-cur">ج.م</small></div>
+        <ul>
+          <li>صفحة هبوط احترافية</li>
+          <li>دومين .com واستضافة سنة</li>
+          <li>إيميل رسمي باسم شركتك</li>
+          <li>تأسيس 4 حسابات سوشيال</li>
+          <li>جولتين تعديل مجاناً خلال 7 أيام</li>
+        </ul>
+        <div class="pack-time">⏱ التسليم: 48–72 ساعة عمل</div>
+        <div class="pack-actions">
+          <button class="btn btn-fire pack-btn" type="button" data-pack="باقة بداية">احجز الباقة عبر الرسائل 🚀</button>
+        </div>
+      </div>
+
+      <div class="pack glass tilt-card featured">
+        <div class="pack-flag">الأكثر طلباً 🔥</div>
+        <h3>باقة احتراف</h3>
+        <div class="pack-price"><span class="price-num" data-egp="16,900" data-usd="310">16,900</span> <small class="price-cur">ج.م</small></div>
+        <ul>
+          <li>موقع 5 صفحات</li>
+          <li>دومين واستضافة سنة</li>
+          <li>إيميلات رسمية</li>
+          <li>4 حسابات سوشيال</li>
+          <li>جوجل بيزنس</li>
+          <li>لوجو احترافي</li>
+          <li>10 تصاميم سوشيال</li>
+          <li>جولتين تعديل خلال 7 أيام</li>
+          <li>SEO أساسي</li>
+        </ul>
+        <div class="pack-time">⏱ التسليم: 5–7 أيام عمل</div>
+        <div class="pack-actions">
+          <button class="btn btn-fire pack-btn" type="button" data-pack="باقة احتراف">احجز الباقة عبر الرسائل 🚀</button>
+        </div>
+      </div>
+
+      <div class="pack glass tilt-card">
+        <h3>باقة براند كامل</h3>
+        <div class="pack-price"><span class="price-num" data-egp="29,900" data-usd="545">29,900</span> <small class="price-cur">ج.م</small></div>
+        <ul>
+          <li>موقع 8 صفحات</li>
+          <li>دومين واستضافة سنة</li>
+          <li>5 إيميلات رسمية</li>
+          <li>هوية بصرية كاملة</li>
+          <li>20 تصميم سوشيال</li>
+          <li>3 فيديوهات ريلز موشن</li>
+          <li>جوجل بيزنس</li>
+          <li>SEO</li>
+          <li>3 جولات تعديل خلال 10 أيام</li>
+        </ul>
+        <div class="pack-time">⏱ التسليم: 7–12 يوم عمل</div>
+        <div class="pack-actions">
+          <button class="btn btn-fire pack-btn" type="button" data-pack="باقة براند كامل">احجز الباقة عبر الرسائل 🚀</button>
+        </div>
+      </div>
+
+    </div>
+    <p class="pay-note glass tilt-card">الدفع بنتفق عليه بعد ما نستلم البريف: 50% مقدم لبدء التنفيذ و50% عند الاستلام، وبنسهل عليك الطريقة اللي تناسبك — شغلنا تأسيس وتسليم متكامل مع إمكانية إضافة بوت رد تلقائي ذكي.</p>
+
+  </div>
+</section>
+
+<!-- 6. التواصل -->
+<section class="section" id="contact">
+  <div class="container">
+    <h2 class="section-title">كلّمنا <span class="grad-fire">هنا</span>.. وردنا أسرع مما تتخيل ⚡</h2>
+    <p class="section-sub">كل التواصل والحجز بيتم في رسائل السوشيال.. اختار المنصة اللي مرتاحلك.</p>
+
+    <div class="social-row">
+      <div class="social-card glass ig tilt-card">
+        <div class="social-icon">📸</div>
+        <h3>Instagram</h3>
+        <p>@letuscook.digital</p>
+        <a class="btn btn-ig" href="https://www.instagram.com/letuscook.digital/" target="_blank" rel="noopener">راسلنا على إنستجرام DM</a>
+      </div>
+      <div class="social-card glass fb tilt-card">
+        <div class="social-icon">💬</div>
+        <h3>Facebook</h3>
+        <p>LetUsCook</p>
+        <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61596886386514" target="_blank" rel="noopener">راسلنا على ماسنجر</a>
+      </div>
+    </div>
+
+    <!-- جهّز رسالتك -->
+    <div class="msg-builder glass-heavy tilt-card">
+      <h3>⚡ جهّز رسالتك في 5 ثواني</h3>
+      <div class="msg-fields">
+        <label>نوع مشروعك:
+          <select id="msgType">
+            <option value="عيادة / مركز طبي">عيادة / مركز طبي</option>
+            <option value="شركة عقارات">شركة عقارات</option>
+            <option value="براند ملابس / متجر">براند ملابس / متجر</option>
+            <option value="مطعم / كافيه">مطعم / كافيه</option>
+            <option value="شركة ناشئة">شركة ناشئة</option>
+            <option value="مجال تاني">مجال تاني</option>
+          </select>
+        </label>
+        <label>الباقة اللي عجبتك:
+          <select id="msgPack">
+            <option value="باقة بداية (8,900 ج.م)" data-egp="باقة بداية (8,900 ج.م)" data-usd="باقة بداية (165 دولار)">باقة بداية — 8,900 ج.م</option>
+            <option value="باقة احتراف (16,900 ج.م)" data-egp="باقة احتراف (16,900 ج.م)" data-usd="باقة احتراف (310 دولار)" selected>باقة احتراف — 16,900 ج.م</option>
+            <option value="باقة براند كامل (29,900 ج.م)" data-egp="باقة براند كامل (29,900 ج.م)" data-usd="باقة براند كامل (545 دولار)">باقة براند كامل — 29,900 ج.م</option>
+            <option value="لسه محتار">لسه محتار.. عايز استشارة</option>
+          </select>
+        </label>
+      </div>
+      <div class="msg-preview" id="msgPreview"></div>
+      <div class="msg-actions">
+        <button class="btn btn-ig" id="sendIg">ابعتها على إنستجرام 📸</button>
+        <button class="btn btn-fb" id="sendFb">ابعتها على فيسبوك 💬</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <img src="assets/logo.png" alt="LetUsCook" class="footer-logo" id="footerLogo">
+    <p>LetUsCook © 2026 — بنطبخلك حضورك الرقمي كامل 🔥</p>
+    <p class="footer-links"><a href="https://www.instagram.com/letuscook.digital/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61596886386514" target="_blank" rel="noopener">Facebook</a></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
