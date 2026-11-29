@@ -62,6 +62,21 @@
   </div>
 </section>
 
+<section class="ad-feature" id="adFeature">
+  <div class="container ad-inner">
+    <div class="ad-text">
+      <span class="fc-tag">جديد معانا</span>
+      <h2 class="section-title ad-title">موقعك ومعاه <span class="grad-fire">مساعد ذكي</span> يعدّل لك في ثواني 🤖</h2>
+      <p class="section-sub ad-sub">شوف الفرق: من غير مبرمج ومن غير انتظار.. بتكتبله بالعامية وهو بينفذ.</p>
+      <a href="packages.html" class="btn btn-fire btn-big tilt-card">شوف الباقات والأسعار 💎</a>
+    </div>
+    <div class="ad-player glass-heavy">
+      <video id="adVideo" playsinline muted loop preload="none" poster="assets/videos/ai-assistant-ad.jpg" data-src="assets/videos/ai-assistant-ad.mp4" aria-label="إعلان LetUsCook: المساعد الذكي"></video>
+      <button class="ad-sound" id="adSound" type="button" aria-label="تشغيل الصوت">🔇 اضغط للصوت</button>
+    </div>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="container">
     <img src="assets/logo.png" alt="LetUsCook" class="footer-logo" id="footerLogo">
@@ -76,6 +91,25 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script src="js/hero3d.js"></script>
+<script>
+(function(){
+  var v=document.getElementById('adVideo'),b=document.getElementById('adSound');if(!v)return;
+  var loaded=false;
+  function load(){if(!loaded){v.src=v.dataset.src;loaded=true;}}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){en.forEach(function(e){
+      if(e.isIntersecting){load();var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(loaded){v.pause();}
+    });},{threshold:.35}).observe(v);
+  }else{load();}
+  b.addEventListener('click',function(){
+    load();v.muted=!v.muted;
+    if(!v.muted){v.currentTime=0;}
+    b.textContent=v.muted?'🔇 اضغط للصوت':'🔊 الصوت شغال';
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  });
+  v.addEventListener('click',function(){v.paused?v.play():v.pause();});
+})();
+</script>
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
 
