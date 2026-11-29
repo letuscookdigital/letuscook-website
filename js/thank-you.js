@@ -15,8 +15,8 @@
   const showRequest = () => {
     $('tyIco').textContent = '📩';
     $('tyTitle').textContent = 'استلمنا طلب حجزك';
-    $('tyText').textContent = 'ده طلب حجز بس. لسه مفيش أي مبلغ اتدفع أو اتسحب منك. هنتواصل معاك على إنستجرام أو فيسبوك لتأكيد الحجز وطريقة الدفع.';
-    $('tyNote').textContent = o ? ('الباقة: ' + o.pack + ' | الإجمالي بعد الخصم: ' + o.total.toLocaleString('en-US') + ' ج.م | المقدم المطلوب (50%): ' + o.deposit.toLocaleString('en-US') + ' ج.م') : '';
+    $('tyText').textContent = 'ده طلب حجز بس. لسه مفيش أي مبلغ اتدفع أو اتسحب منك. هنتواصل معاك على إنستجرام أو فيسبوك لتأكيد الحجز، وبعدها نبعتلك رابط الدفع.';
+    $('tyNote').textContent = o ? ('الباقة: ' + o.pack + ' | الإجمالي بعد الخصم: ' + o.total.toLocaleString('en-US') + ' ج.م | المقدم بعد التأكيد (50%): ' + o.deposit.toLocaleString('en-US') + ' ج.م') : '';
   };
   const showPending = () => {
     $('tyIco').textContent = '⏳';

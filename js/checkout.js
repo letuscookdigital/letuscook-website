@@ -8,6 +8,7 @@
   const live = !!(typeof PAYMOB_CHECKOUT_ENDPOINT !== 'undefined' && PAYMOB_CHECKOUT_ENDPOINT);
   const q = new URLSearchParams(location.search).get('pack');
   if(q && CHECKOUT_PACKS[q]) form.querySelector('input[name=pack][value='+q+']').checked = true;
+  if(live){ const sub = document.querySelector('.page-head .section-sub'); if(sub) sub.textContent = 'اختار الباقة، اكتب بياناتك، وهنبدأ. ادفع 50% مقدم دلوقتي و50% عند الاستلام.'; const nl = document.querySelector('.co-now span'); if(nl) nl.textContent = 'المطلوب دفعه الآن (50% مقدم)'; }
   $('coSubmit').textContent = live ? 'ادفع المقدم دلوقتي' : 'إرسال طلب الحجز';
   $('coStatus').textContent = live ? '' : 'الدفع الأونلاين لسه مش متاح. بتبعت طلبك دلوقتي ومفيش أي مبلغ بيتسحب منك، وهنتواصل معاك لتأكيد الحجز.';
   const calc = () => {
