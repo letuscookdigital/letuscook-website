@@ -417,3 +417,9 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
     }
   });
 })();
+
+/* اللوجو: على الصفحة الرئيسية يرجّع لأول الصفحة */
+document.querySelectorAll('.brand, .footer-logo-link').forEach(a => a.addEventListener('click', e => {
+  const p = location.pathname;
+  if (p === '/' || /\/index\.html$/.test(p)) { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); }
+}));
