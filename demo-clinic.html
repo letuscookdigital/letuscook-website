@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://letuscook-checkout.3assem2216.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com">
 <title>فلامنجو سكين كلينيك | عيادات الجلدية والتجميل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -138,12 +139,6 @@ footer .demo{display:inline-block;margin-top:8px;background:#F7E4EA;color:var(--
   فلامنجو سكين كلينيك — جميع الحقوق محفوظة © 2026
   <br><span class="demo">نموذج تجريبي — تصميم وتنفيذ LetUsCook</span>
 </footer>
-<script>
-const params = new URLSearchParams(location.search);
-if (params.get('demo')) {
-  const g = id => { const el = document.getElementById(id); return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : -1; };
-  document.title = 'H:' + document.body.scrollHeight + ',F:' + g('bookForm');
-}
-</script>
+<script src="js/demo-clinic-inline-1.js"></script>
 </body>
 </html>

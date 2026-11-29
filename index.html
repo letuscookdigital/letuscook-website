@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://letuscook-checkout.3assem2216.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com">
 <title>LetUsCook | بنطبخلك حضورك الرقمي كامل في 48 ساعة</title>
 <meta name="description" content="موقع إلكتروني بدومين خاص + إيميل رسمي باسم شركتك + 4 منصات سوشيال ميديا مترابطة بهوية واحدة.. بدون أي وجع دماغ تقني.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +72,7 @@
       <a href="packages.html" class="btn btn-fire btn-big tilt-card">شوف الباقات والأسعار 💎</a>
     </div>
     <div class="ad-player glass-heavy">
-      <video id="adVideo" playsinline muted loop preload="none" poster="assets/videos/ai-assistant-ad.jpg" data-src="assets/videos/ai-assistant-ad.mp4" aria-label="إعلان LetUsCook: المساعد الذكي"></video>
+      <video id="adVideo" playsinline muted loop preload="none" controlsList="nodownload" disablepictureinpicture oncontextmenu="return false" poster="assets/videos/ai-assistant-ad.jpg" data-src="assets/videos/ai-assistant-ad.mp4" aria-label="إعلان LetUsCook: المساعد الذكي"></video>
       <button class="ad-sound" id="adSound" type="button" aria-label="تشغيل الصوت">🔇 اضغط للصوت</button>
     </div>
   </div>
@@ -91,25 +92,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
 <script src="js/hero3d.js"></script>
-<script>
-(function(){
-  var v=document.getElementById('adVideo'),b=document.getElementById('adSound');if(!v)return;
-  var loaded=false;
-  function load(){if(!loaded){v.src=v.dataset.src;loaded=true;}}
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(en){en.forEach(function(e){
-      if(e.isIntersecting){load();var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(loaded){v.pause();}
-    });},{threshold:.35}).observe(v);
-  }else{load();}
-  b.addEventListener('click',function(){
-    load();v.muted=!v.muted;
-    if(!v.muted){v.currentTime=0;}
-    b.textContent=v.muted?'🔇 اضغط للصوت':'🔊 الصوت شغال';
-    var p=v.play();if(p&&p.catch)p.catch(function(){});
-  });
-  v.addEventListener('click',function(){v.paused?v.play():v.pause();});
-})();
-</script>
+<script src="js/index-inline-1.js"></script>
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
 

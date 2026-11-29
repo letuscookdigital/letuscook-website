@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://letuscook-checkout.3assem2216.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com">
 <title>الباقات والأسعار | LetUsCook</title>
 <meta name="description" content="موقع إلكتروني بدومين خاص + إيميل رسمي باسم شركتك + 4 منصات سوشيال ميديا مترابطة بهوية واحدة.. بدون أي وجع دماغ تقني.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,8 +106,26 @@
         </div>
       </div>
 
+      <div class="pack glass tilt-card pack-app">
+        <div class="pack-flag">اشتراك شهري · بدون أي مقدم 📱</div>
+        <h3>تطبيق آيفون متكامل على Apple App Store</h3>
+        <div class="pack-price"><span class="price-num" data-egp="2,000" data-usd="40">2,000</span> <small class="price-cur">ج.م</small> <small class="price-per">/ شهرياً</small></div>
+        <p class="pack-guarantee">الضمان الذهبي: مش هتدفع جنيه واحد مقدم — بنبني تطبيقك ونرفعهولك معاينة حية على Apple TestFlight تشوفه شغال على آيفونك بعينك، وبعد موافقتك بس يبدأ الاشتراك الشهري.</p>
+        <ul>
+          <li>تصميم وبرمجة تطبيق iOS كامل مخصص لمشروعك (عيادة، كافيه، براند، أو ستارت أب)</li>
+          <li>معاينة حية على آبل قبل دفع أي مليم (0 جنيه مقدم)</li>
+          <li>تعديل أو تحديث مجاني كل شهر ضمن الاشتراك</li>
+          <li>ربط كامل بقاعدة البيانات والإشعارات</li>
+        </ul>
+        <div class="pack-time">📱 المعاينة الحية على TestFlight قبل أي دفع</div>
+        <div class="pack-actions">
+          <a class="btn btn-fire pack-start" href="checkout.html?pack=ios-app">ابدأ الآن 🚀</a>
+          <button class="btn btn-ghost pack-btn" type="button" data-pack="تطبيق آيفون على App Store">أو احجز عبر الرسائل 🚀</button>
+        </div>
+      </div>
+
     </div>
-    <p class="pay-note glass tilt-card">الدفع بنتفق عليه بعد ما نستلم البريف: 50% مقدم لبدء التنفيذ و50% عند الاستلام — والدفع متاح عبر InstaPay أو بالطريقة اللي تناسبك.</p>
+    <p class="pay-note glass tilt-card">الدفع بنتفق عليه بعد ما نستلم البريف: 50% مقدم لبدء التنفيذ و50% عند الاستلام — والدفع متاح عبر InstaPay أو بالطريقة اللي تناسبك. وباقة تطبيق الآيفون اشتراك شهري بدون أي مقدم: تشوف تطبيقك شغال على TestFlight الأول وبعد موافقتك يبدأ الاشتراك.</p>
 
     <div class="pay-methods glass tilt-card">
       <span class="pm-label">طريقة الدفع المتاحة</span>
@@ -217,7 +236,7 @@
         <select name="field"><option>عيادة / مركز طبي</option><option>شركة عقارات</option><option>متجر / براند ملابس</option><option>شركة</option><option>مجال تاني</option></select>
       </label>
       <label>الباقة المطلوبة
-        <select name="pack" id="wlPack"><option value="باقة بداية">باقة بداية</option><option value="باقة احتراف" selected>باقة احتراف</option><option value="باقة براند كامل">باقة براند كامل</option></select>
+        <select name="pack" id="wlPack"><option value="باقة بداية">باقة بداية</option><option value="باقة احتراف" selected>باقة احتراف</option><option value="باقة براند كامل">باقة براند كامل</option><option value="تطبيق آيفون على App Store">تطبيق آيفون على App Store (اشتراك شهري)</option></select>
       </label>
       <label>يوزرنيم إنستجرام أو رابط حساب فيسبوك للتواصل *<input name="contact" type="text" dir="ltr" placeholder="@username" required autocomplete="off"></label>
       <label>لو معاك برومو كود اكتبه هنا (اختياري)<input name="promo" id="wlPromo" type="text" dir="ltr" autocomplete="off"></label>

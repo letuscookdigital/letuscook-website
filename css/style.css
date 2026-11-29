@@ -552,3 +552,7 @@ body.waitlist-on.page-index .hero{padding-top:50px}
 .ty-ref{padding:12px;border-radius:14px;border:1px dashed var(--glass-brd)}
 .ty-ref b{color:var(--gold);font-size:1.2rem}
 .ty-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+
+/* ===== باقة تطبيق الآيفون (اشتراك شهري) ===== */
+.pack-guarantee{background:rgba(255,184,0,.08);border:1px solid rgba(255,184,0,.35);border-radius:14px;padding:12px 14px;font-size:.95rem;font-weight:700;color:var(--gold)}
+.pack-price .price-per{font-size:1rem;color:var(--dim);font-weight:600}

@@ -24,6 +24,9 @@
     if(c.badge){ const bd = document.createElement('span'); bd.className = 'case-badge'; bd.textContent = c.badge; card.appendChild(bd); }
     const v = document.createElement('video');
     v.controls = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'metadata';
+    /* حماية شكلية ضد التحميل المباشر */
+    v.setAttribute('controlsList','nodownload'); v.disablePictureInPicture = true;
+    v.addEventListener('contextmenu', e => e.preventDefault());
     if(c.poster) v.poster = c.poster;
     v.src = c.src;
     v.addEventListener('error', () => card.remove(), true);
@@ -246,6 +249,8 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
 
 /* ===== نظام البرومو كود ===== */
 (function(){
+  /* البرومو مقفول حالياً باتفاق مع صاحب الشركة: لو مفيش أكواد فعّالة، منظهرش أي خانة برومو. */
+  const hasCodes = typeof PROMO_CODES !== 'undefined' && Object.keys(PROMO_CODES).length > 0;
   const stored = (() => { try{ return sessionStorage.getItem('lc_promo'); }catch(e){ return null; } })();
   const fromUrl = (new URLSearchParams(location.search).get('promo') || '').replace(/\s+/g,'').toUpperCase();
   const startCode = (fromUrl && Object.prototype.hasOwnProperty.call(PROMO_CODES, fromUrl)) ? fromUrl : ((stored && Object.prototype.hasOwnProperty.call(PROMO_CODES, stored)) ? stored : null);
@@ -344,8 +349,8 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
     requestAnimationFrame(step);
   }
   const toggle = document.querySelector('.currency-toggle');
-  if(toggle){ const host = document.createElement('div'); host.className = 'promo-host'; toggle.insertAdjacentElement('afterend', host); draw(makeBox(host, true)); }
-  document.querySelectorAll('[data-promo-mini]').forEach(h => draw(makeBox(h, false)));
+  if(hasCodes && toggle){ const host = document.createElement('div'); host.className = 'promo-host'; toggle.insertAdjacentElement('afterend', host); draw(makeBox(host, true)); }
+  if(hasCodes) document.querySelectorAll('[data-promo-mini]').forEach(h => draw(makeBox(h, false)));
   document.querySelectorAll('.cur-btn').forEach(b => b.addEventListener('click', renderPrices));
   if(window.__promo.pct){ renderPrices(); if(typeof window.__renderMsg === 'function') window.__renderMsg(); }
   if(fromUrl && fromUrl === startCode && !stored && document.querySelector('.pack')) setTimeout(celebrate, 400);
@@ -395,14 +400,15 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
     if(!v('name') || !contact){ err.textContent = 'من فضلك املا الاسم ويوزرنيم إنستجرام أو رابط فيسبوك'; err.hidden = false; return; }
     if(/^[+\d\s()-]{7,}$/.test(contact)){ err.textContent = 'اكتب يوزرنيم إنستجرام أو رابط حساب فيسبوك (مش رقم تليفون)'; err.hidden = false; return; }
     const promo = v('promo').replace(/\s+/g,'').toUpperCase();
-    const prio = (promo === 'NOGA' || (window.__promo && window.__promo.code === 'NOGA')) ? 'نعم - أولوية خصم 50% (NOGA)' : 'لا';
+    const activeCode = (promo && Object.prototype.hasOwnProperty.call(PROMO_CODES, promo)) ? promo : ((window.__promo && window.__promo.code) || '');
+    const prio = activeCode ? 'نعم - برومو كود فعّال (' + activeCode + ')' : 'لا';
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     const payload = {
       access_key: WAITLIST_FORM_KEY,
       subject: 'قائمة انتظار LetUsCook: ' + v('name'),
       from_name: 'LetUsCook Waiting List',
       'الاسم / البراند': v('name'), 'المجال': v('field'), 'الباقة': v('pack'),
-      'تواصل (إنستجرام/فيسبوك)': contact, 'برومو كود': promo || '-', 'أولوية خصم 50%': prio,
+      'تواصل (إنستجرام/فيسبوك)': contact, 'برومو كود': promo || '-', 'برومو فعّال': prio,
       botcheck: form.elements.botcheck.checked ? 'x' : ''
     };
     try{
