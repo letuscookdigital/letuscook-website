@@ -32,3 +32,16 @@ const FEATURED_VIDEOS = [
   { title:'موقع شركة كاميرات مراقبة وأنظمة أمنية — تصميم وتنفيذ كامل', category:'كاميرات مراقبة وأنظمة أمنية', src:'assets/videos/case-security-cameras.mp4', poster:'assets/videos/case-security-cameras.jpg', badge:'أحدث أعمالنا 🔥' },
   { title:'موقع وبورتفوليو صانعة محتوى وإنفلوانسر — هوية وتجربة مستخدم عصرية', category:'صانعة محتوى وإنفلوانسر', src:'assets/videos/case-content-creator.mp4', poster:'assets/videos/case-content-creator.jpg', badge:'' },
 ];
+
+/* ===== صفحة الحجز والدفع (checkout.html) =====
+   الأسعار بالجنيه، نفس أسعار صفحة الباقات بالظبط. الدفع المقدم 50%. */
+const CHECKOUT_PACKS = {
+  starter: { name: 'باقة بداية',      egp: 8900 },
+  pro:     { name: 'باقة احتراف',     egp: 16900 },
+  full:    { name: 'باقة براند كامل', egp: 29900 }
+};
+/* رابط الـ endpoint (سيرفر/Function) اللي بيكلم Paymob بالمفاتيح السرية.
+   المفاتيح (API Key / Integration ID / Iframe ID) ممنوع توضع في الموقع أو الريبو أبداً.
+   وهو فاضي: الصفحة بتستقبل الطلب وبس، ومبتدّعيش إن فيه دفع حصل.
+   لما يتملي: الصفحة بتبعت الطلب له، وهو بيرجّع { iframe_url } فنحوّل العميل للدفع. */
+const PAYMOB_CHECKOUT_ENDPOINT = '';

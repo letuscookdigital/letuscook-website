@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>احجز موقعك | LetUsCook</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body class="page-checkout">
+
+<div class="grain"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="LetUsCook - الرئيسية">
+      <img src="assets/logo.png" alt="LetUsCook" class="brand-logo" id="brandLogo">
+      <span class="brand-name">LetUs<span>Cook</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav"><a href="index.html">الرئيسية</a><a href="work.html">شغلنا</a><a href="previews.html">نماذج حية</a><a href="packages.html">الباقات والأسعار</a><a href="contact.html">تواصل معانا</a></nav>
+    <a href="contact.html" class="btn btn-small btn-fire header-cta">ابدأ دلوقتي</a>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="section page-section" id="checkout">
+  <div class="container">
+    <div class="container page-head"><h1 class="section-title">احجز <span class="grad-fire">موقعك</span> الآن 🌐</h1><p class="section-sub">اختار الباقة، اكتب بياناتك، وهنبدأ. ادفع 50% مقدم دلوقتي و50% عند الاستلام.</p></div>
+
+    <div class="co-wrap">
+      <form id="coForm" class="co-form glass-heavy" novalidate>
+        <h3>1) اختار الباقة</h3>
+        <div class="co-packs" role="radiogroup" aria-label="الباقة">
+          <label class="co-pack"><input type="radio" name="pack" value="starter"><span><b>باقة بداية</b><em>8,900 ج.م</em></span></label>
+          <label class="co-pack"><input type="radio" name="pack" value="pro" checked><span><b>باقة احتراف</b><em>16,900 ج.م</em></span></label>
+          <label class="co-pack"><input type="radio" name="pack" value="full"><span><b>باقة براند كامل</b><em>29,900 ج.م</em></span></label>
+        </div>
+
+        <h3>2) كود الخصم</h3>
+        <div data-promo-mini class="co-promo"></div>
+
+        <h3>3) بياناتك</h3>
+        <div class="co-fields">
+          <label>الاسم *<input name="name" type="text" required autocomplete="name"></label>
+          <label>اسم المشروع / النشاط *<input name="project" type="text" required autocomplete="organization"></label>
+          <label>الإيميل *<input name="email" type="email" dir="ltr" required autocomplete="email" placeholder="name@example.com"></label>
+          <label>يوزرنيم إنستجرام أو رابط حساب فيسبوك *<input name="contact" type="text" dir="ltr" required autocomplete="off" placeholder="@username"></label>
+        </div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <label class="co-agree"><input type="checkbox" name="agree" required> موافق على <a href="terms.html" target="_blank">الشروط والأحكام</a> و<a href="refund.html" target="_blank">سياسة الاسترداد</a></label>
+        <div class="promo-err" id="coErr" hidden></div>
+        <button class="btn btn-fire btn-big co-submit" type="submit" id="coSubmit">إرسال طلب الحجز</button>
+        <p class="co-note" id="coNote"></p>
+      </form>
+
+      <aside class="co-summary glass-heavy" aria-live="polite">
+        <h3>ملخص الطلب</h3>
+        <div class="co-row"><span>الباقة</span><b id="sumPack">-</b></div>
+        <div class="co-row"><span>السعر</span><b id="sumPrice">-</b></div>
+        <div class="co-row co-disc" id="sumDiscRow" hidden><span id="sumDiscLabel">خصم</span><b id="sumDisc">-</b></div>
+        <div class="co-row co-total"><span>الإجمالي بعد الخصم</span><b id="sumTotal">-</b></div>
+        <div class="co-row co-now"><span>المطلوب دفعه الآن (50% مقدم)</span><b id="sumNow">-</b></div>
+        <div class="co-row"><span>المتبقي عند الاستلام (50%)</span><b id="sumLater">-</b></div>
+        <p class="co-note" id="coStatus"></p>
+      </aside>
+    </div>
+
+    <div class="co-closed glass" id="coClosed" hidden>التسجيل في الدفعة الحالية مقفول مؤقتاً. ادخل على <a href="packages.html">صفحة الباقات</a> وسجّل في قائمة الانتظار.</div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <a href="/" aria-label="الرئيسية" class="footer-logo-link"><img src="assets/logo.png" alt="LetUsCook" class="footer-logo" id="footerLogo"></a>
+    <p>LetUsCook © 2026 — بنطبخلك حضورك الرقمي كامل 🔥</p>
+    <p class="footer-pay"><span class="pm-chip chip-instapay">InstaPay</span><span class="pm-chip chip-visa card-badge">VISA</span><span class="pm-chip chip-mc card-badge"><i></i><i></i></span><span class="pm-chip chip-ap card-badge"> Pay</span></p>
+    <p class="footer-links"><a href="https://www.instagram.com/letuscook.digital/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61596886386514" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="footer-links"><a href="privacy.html">سياسة الخصوصية</a> · <a href="refund.html">سياسة الاسترداد والإلغاء</a> · <a href="terms.html">الشروط والأحكام</a></p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
