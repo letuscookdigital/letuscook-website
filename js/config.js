@@ -35,7 +35,7 @@ const FEATURED_VIDEOS = [
 const CHECKOUT_PACKS = {
   /* الموقع: رسوم إنشاء مرة واحدة + اشتراك شهري */
   'website':     { name: 'الموقع الإلكتروني المتكامل', egp: 5000, web: true, monthlyAfter: 1000 },
-  /* التطبيقات: المعاينة الحية على الموبايل أولاً، والدفعة الأولى (أول اشتراك) بعد موافقة العميل، والتالية بعد 30 يوماً */
+  /* التطبيقات: الدفعة الأولى (أول اشتراك) عند الطلب، والتالية بعد 30 يوماً */
   'ios-app':     { name: 'تطبيق آيفون (Apple App Store)', egp: 2000, monthly: true },
   'android-app': { name: 'تطبيق أندرويد (Google Play)',   egp: 4000, monthly: true },
   'apps-bundle': { name: 'الباقة الكاملة: آيفون + أندرويد', egp: 4000, monthly: true },
