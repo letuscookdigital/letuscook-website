@@ -16,6 +16,7 @@
       tr.appendChild(el('td', '', p.subscription_status));
       const act = el('td');
       act.appendChild(btn(p.subscription_status === 'active' ? 'إيقاف' : 'تفعيل', async () => { await PL.rest('client_projects?id=eq.' + p.id, { method: 'PATCH', body: JSON.stringify({ subscription_status: p.subscription_status === 'active' ? 'paused' : 'active' }) }); loadClients(); }));
+      act.appendChild(btn(p.review_mode ? 'مراجعة: شغال' : 'مراجعة: مقفول', async () => { if (p.review_mode && !confirm('إيقاف وضع المراجعة = التعديلات هتنزل مباشرة على الموقع. متأكد؟')) return; await PL.rest('client_projects?id=eq.' + p.id, { method: 'PATCH', body: JSON.stringify({ review_mode: !p.review_mode }) }); loadClients(); }));
       act.appendChild(btn('+1 تعديل', async () => { await PL.rest('client_projects?id=eq.' + p.id, { method: 'PATCH', body: JSON.stringify({ extra_edits_balance: p.extra_edits_balance + 1 }) }); loadClients(); }));
       act.appendChild(btn('باسورد جديد', async () => { const pw = prompt('الباسورد الجديد (8 حروف على الأقل)'); if (!pw) return; const d = await PL.api({ action: 'admin_set_password', project_id: p.id, password: pw }); alert(d.ok ? 'تم' : (d.error || 'فشل')); }));
       act.appendChild(btn('حذف', async () => { if (!confirm('حذف ' + p.client_name + ' نهائيًا؟')) return; const d = await PL.api({ action: 'admin_delete_client', project_id: p.id }); if (!d.ok) alert(d.error || 'فشل'); loadClients(); loadLogs(); }, 'btn-ghost'));
@@ -35,9 +36,13 @@
       tr.appendChild(el('td', '', p ? p.client_name : '-'));
       tr.appendChild(el('td', '', r.user_prompt.slice(0, 160)));
       const s = el('td'); s.appendChild(el('span', 'pt-tag ' + r.status, r.status)); tr.appendChild(s);
-      tr.appendChild(el('td', '', r.git_commit_sha ? r.git_commit_sha.slice(0, 7) : '-'));
+      tr.appendChild(el('td', '', (r.git_commit_sha ? r.git_commit_sha.slice(0, 7) : '-') + (r.status === 'Success' ? (r.merged ? ' (منشور)' : ' (مراجعة)') : '')));
       const act = el('td');
       if (r.status === 'Success') act.appendChild(btn('↩ Revert', async () => { if (!confirm('تراجع عن التعديل ده؟')) return; const d = await PL.api({ action: 'admin_revert', log_id: r.id }); alert(d.ok ? 'تم الرجوع للحالة السابقة' : (d.error || 'فشل')); loadLogs(); }));
+      if (r.status === 'Success' && r.branch === 'portal-review' && !r.merged && p) {
+        const cmp = el('a', 'btn btn-small btn-ghost pt-btn-sm', 'شوف التغيير'); cmp.href = PL.safeUrl(p.github_repo_url + '/compare/' + p.github_branch + '...portal-review'); cmp.target = '_blank'; cmp.rel = 'noopener'; act.appendChild(cmp);
+        act.appendChild(btn('✔ انشر', async () => { if (!confirm('نشر كل التعديلات المعلقة على الموقع؟')) return; const d = await PL.api({ action: 'admin_approve', log_id: r.id }); alert(d.ok ? 'تم النشر' : (d.error || 'فشل')); loadLogs(); }, 'btn-fire'));
+      }
       if (!r.admin_seen) act.appendChild(btn('✓ شفته', async () => { await PL.rest('project_edit_logs?id=eq.' + r.id, { method: 'PATCH', body: JSON.stringify({ admin_seen: true }) }); loadLogs(); }));
       tr.appendChild(act); tb.appendChild(tr);
     });

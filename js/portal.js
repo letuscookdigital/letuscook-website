@@ -49,7 +49,7 @@
       addMsg('ai', d.reply || '...');
       history.push({ role: 'user', text }, { role: 'model', text: d.reply || '' });
       if (d.quota) { Object.assign(project, d.quota, { usage_month: PL.monthNow() }); }
-      if (d.edited) { addMsg('sys', 'تم رفع التعديل. المعاينة بتتحدث خلال دقيقة تقريبًا.'); setTimeout(loadPreview, 45000); loadLogs(); }
+      if (d.edited) { if (d.review) { addMsg('sys', 'تم تجهيز التعديل وبانتظار مراجعة فريقنا قبل النشر. هنبلغك أول ما يتنشر.'); } else { addMsg('sys', 'تم رفع التعديل. المعاينة بتتحدث خلال دقيقة تقريبًا.'); setTimeout(loadPreview, 45000); } loadLogs(); }
       if (d.needs_payment) project.extra_edits_balance = 0, project.edits_used_this_month = project.monthly_edits_limit, project.usage_month = PL.monthNow();
       renderQuota();
     } catch (err) { wait.remove(); $('chatErr').textContent = err.message; }
