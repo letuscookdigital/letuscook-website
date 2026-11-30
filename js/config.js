@@ -41,7 +41,7 @@ const CHECKOUT_PACKS = {
   /* اشتراكات التطبيقات الشهرية: المعاينة الحية على الموبايل الأول، وأول شهر يتدفع في نفس يوم موافقة العميل */
   'ios-app':     { name: 'تطبيق آيفون متكامل على Apple App Store', egp: 2000, monthly: true },
   'android-app': { name: 'تطبيق أندرويد متكامل على Google Play',   egp: 4000, monthly: true },
-  'apps-bundle': { name: 'تطبيق آيفون + أندرويد معاً',             egp: 4000, monthly: true },
+  'apps-bundle': { name: 'تطبيق آيفون + أندرويد معاً (عرض مميز)',     egp: 5000, monthly: true },
   /* نقل الملكية النهائي: دفعة واحدة تشمل الكود المصدري ونقل التطبيق لحساب العميل */
   'ios-transfer':     { name: 'نقل ملكية تطبيق iOS (كود مصدري + نقل لحساب المطور)',   egp: 20000, onetime: true },
   'android-transfer': { name: 'نقل ملكية تطبيق أندرويد (كود مصدري + نقل لحساب العميل)', egp: 10000, onetime: true },
