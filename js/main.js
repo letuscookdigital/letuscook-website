@@ -125,7 +125,7 @@ document.querySelectorAll('.b-tab').forEach(tab => {
     setTimeout(() => btn.textContent = old, 3500);
     window.open(url, '_blank', 'noopener');
   };
-  document.getElementById('sendIg').addEventListener('click', e => openWith(e.currentTarget, 'https://www.instagram.com/letuscook.digital/'));
+  document.getElementById('sendIg').addEventListener('click', e => openWith(e.currentTarget, 'https://www.instagram.com/letuscookdigital/'));
   document.getElementById('sendFb').addEventListener('click', e => openWith(e.currentTarget, 'https://www.facebook.com/profile.php?id=61596886386514'));
 })();
 
