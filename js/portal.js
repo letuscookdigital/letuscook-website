@@ -60,5 +60,6 @@
     const d = await PL.api({ action: 'pay_extra' });
     if (d.pay_url && PL.safeUrl(d.pay_url)) { location.href = d.pay_url; } else { $('chatErr').textContent = d.message || 'الدفع للتعديلات الإضافية لسه مش متاح. كلمنا على الصفحة وهنضيف لك تعديل.'; }
   });
+  if (new URLSearchParams(location.search).get('paid')) setTimeout(() => addMsg('sys', 'لو الدفع تم، رصيدك هيتحدث خلال دقيقة.'), 1500);
   if (PL.getS()) showApp().catch(() => PL.clear());
 })();
