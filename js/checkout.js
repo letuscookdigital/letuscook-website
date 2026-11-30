@@ -24,7 +24,7 @@
       if(nowLbl) nowLbl.textContent = 'رسوم الإنشاء (مرة واحدة)';
       $('sumNow').textContent = fmt(p.egp);
       if(laterLbl) laterLbl.textContent = 'الاشتراك الشهري بعد ذلك';
-      $('sumLater').textContent = fmt(p.monthlyAfter) + ' / شهرياً (تجديد تلقائي)';
+      $('sumLater').textContent = fmt(p.monthlyAfter) + ' / شهرياً، يبدأ بعد 30 يوماً من الدفع (تجديد تلقائي)';
       return {key, name:p.name, price:p.egp, pct:0, code:'', total:p.egp, now:p.egp, later:p.monthlyAfter, web:true};
     }
     if(p.monthly){
