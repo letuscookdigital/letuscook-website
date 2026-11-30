@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https:; connect-src 'self' https://irofvknqtezywrfwftjh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex">
+<title>لوحة الأدمن | LetUsCook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+</head>
+<body>
+<header class="site-header" id="siteHeader"><div class="container header-inner">
+  <a class="brand" href="../index.html"><img src="../assets/logo.png" alt="LetUsCook" class="brand-logo"><span class="brand-name">LetUs<span>Cook</span></span></a>
+  <button class="btn btn-small btn-ghost pt-hide" id="logoutBtn" type="button">تسجيل خروج</button>
+</div></header>
+
+<main class="pt-wrap">
+  <section id="loginBox" class="glass pt-login">
+    <h1>لوحة الأدمن 🛠️</h1><p>دخول صاحب الشركة فقط.</p>
+    <form id="loginForm"><label class="pt-field"><span>الإيميل أو اسم المستخدم</span><input class="pt-in" id="u" autocomplete="username" required></label>
+    <label class="pt-field"><span>كلمة المرور</span><input class="pt-in" id="p" type="password" autocomplete="current-password" required></label>
+    <div class="pt-err" id="loginErr"></div><button class="btn btn-fire btn-big" style="width:100%" type="submit">دخول</button></form>
+  </section>
+  <section id="app" class="pt-hide">
+    <div class="pt-head"><h1>لوحة التحكم <span class="pt-badge pt-hide" id="newBadge">0</span></h1><button class="btn btn-small btn-ghost" id="notifBtn" type="button">تفعيل إشعارات المتصفح</button></div>
+    <div class="glass pt-log"><h2 style="margin-top:0;font-family:Cairo,sans-serif">العملاء</h2><div style="overflow:auto"><table class="ad-table"><thead><tr><th>العميل</th><th>النوع</th><th>الريبو</th><th>الرصيد</th><th>الحالة</th><th></th></tr></thead><tbody id="clients"></tbody></table></div></div>
+    <div class="glass pt-log"><h2 style="margin-top:0;font-family:Cairo,sans-serif">سجل التعديلات</h2><div style="overflow:auto"><table class="ad-table"><thead><tr><th>الوقت</th><th>العميل</th><th>الطلب</th><th>الحالة</th><th>Commit</th><th></th></tr></thead><tbody id="logs"></tbody></table></div></div>
+    <div class="glass pt-log"><h2 style="margin-top:0;font-family:Cairo,sans-serif">➕ إضافة عميل جديد</h2>
+    <form class="ad-form" id="newForm">
+      <label class="pt-field"><span>اسم العميل</span><input class="pt-in" name="client_name" required></label>
+      <label class="pt-field"><span>اسم المستخدم (إنجليزي)</span><input class="pt-in" name="username" pattern="[a-zA-Z0-9._-]{3,30}" required></label>
+      <label class="pt-field"><span>كلمة المرور (8+)</span><input class="pt-in" name="password" minlength="8" required></label>
+      <label class="pt-field"><span>نوع المشروع</span><select class="pt-sel" name="project_type"><option>Web</option><option>iOS</option><option>Android</option></select></label>
+      <label class="pt-field"><span>رابط ريبو GitHub</span><input class="pt-in" name="github_repo_url" placeholder="https://github.com/letuscookdigital/..." required></label>
+      <label class="pt-field"><span>رابط المعاينة الحية (https)</span><input class="pt-in" name="live_preview_url" placeholder="https://..."></label>
+      <label class="pt-field"><span>عدد التعديلات الشهرية</span><input class="pt-in" name="monthly_edits_limit" type="number" min="1" value="2"></label>
+      <label class="pt-field full"><span>بيانات المشروع التأسيسية (instinct_context_data)</span><textarea class="pt-ta" name="instinct_context_data" rows="5" placeholder="النشاط، الألوان، الصفحات، أي قواعد خاصة بالمشروع..."></textarea></label>
+      <div class="full"><div class="pt-err" id="newErr"></div><button class="btn btn-fire" type="submit">إنشاء الحساب</button></div>
+    </form></div>
+  </section>
+</main>
+<script src="../js/portal-config.js"></script>
+<script src="../js/portal-lib.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

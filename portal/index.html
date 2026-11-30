@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https:; connect-src 'self' https://irofvknqtezywrfwftjh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex">
+<title>بوابة العملاء | LetUsCook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/portal.css">
+<link rel="icon" href="../assets/logo.png" type="image/png">
+</head>
+<body>
+<header class="site-header" id="siteHeader"><div class="container header-inner">
+  <a class="brand" href="../index.html"><img src="../assets/logo.png" alt="LetUsCook" class="brand-logo"><span class="brand-name">LetUs<span>Cook</span></span></a>
+  <button class="btn btn-small btn-ghost pt-hide" id="logoutBtn" type="button">تسجيل خروج</button>
+</div></header>
+
+<main class="pt-wrap">
+  <section id="loginBox" class="glass pt-login">
+    <h1>بوابة العملاء 🔥</h1>
+    <p>ادخل بحسابك وكلم مساعدك الشخصي يعدّل مشروعك.</p>
+    <form id="loginForm" autocomplete="on">
+      <label class="pt-field"><span>اسم المستخدم</span><input class="pt-in" id="u" name="username" autocomplete="username" required></label>
+      <label class="pt-field"><span>كلمة المرور</span><input class="pt-in" id="p" name="password" type="password" autocomplete="current-password" required></label>
+      <div class="pt-err" id="loginErr"></div>
+      <button class="btn btn-fire btn-big" type="submit" style="width:100%">دخول</button>
+    </form>
+  </section>
+
+  <section id="app" class="pt-hide">
+    <div class="pt-head">
+      <div><h1 id="clientName"></h1><span id="projType" style="color:var(--dim)"></span></div>
+      <div class="glass pt-meter"><div><small>التعديلات المتبقية</small><b id="remain">0</b></div><small id="remainSub"></small></div>
+    </div>
+    <div class="pt-grid">
+      <div class="glass pt-card">
+        <h2>🤖 مساعدك الشخصي</h2>
+        <div class="pt-chat" id="chat"></div>
+        <div class="pt-err" id="chatErr"></div>
+        <form class="pt-send" id="chatForm"><input class="pt-in" id="msg" placeholder="اكتب التعديل اللي عايزه على موقعك..." maxlength="2000" autocomplete="off"><button class="btn btn-fire" id="sendBtn" type="submit">إرسال</button></form>
+        <div class="pt-bar pt-hide" id="buyBar"><button class="btn btn-ghost" id="buyBtn" type="button">اشتري تعديل إضافي</button></div>
+      </div>
+      <div class="glass pt-card">
+        <h2>👀 معاينة حية لمشروعك</h2>
+        <iframe class="pt-frame" id="preview" title="معاينة المشروع" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+        <div class="pt-bar"><button class="btn btn-small btn-ghost" id="reloadBtn" type="button">تحديث المعاينة</button><a class="btn btn-small btn-ghost" id="openBtn" target="_blank" rel="noopener">فتح في تبويب جديد</a></div>
+      </div>
+    </div>
+    <div class="glass pt-log"><h2 style="margin-top:0;font-family:Cairo,sans-serif">📜 آخر التعديلات</h2><ul id="logList"></ul></div>
+  </section>
+</main>
+<script src="../js/portal-config.js"></script>
+<script src="../js/portal-lib.js"></script>
+<script src="../js/portal.js"></script>
+</body>
+</html>
