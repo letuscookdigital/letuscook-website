@@ -18,14 +18,24 @@
     const key = form.elements.pack.value, p = CHECKOUT_PACKS[key];
     const pct = (window.__promo && window.__promo.pct) || 0;
     if(p.monthly){
-      /* اشتراك شهري: المعاينة الحية الأول، وأول شهر يتدفع في نفس يوم الموافقة */
+      /* اشتراك شهري: المعاينة الحية على الموبايل الأول، وأول شهر يتدفع في نفس يوم الموافقة */
       $('sumPack').textContent = p.name; $('sumPrice').textContent = fmt(p.egp) + ' / شهرياً';
       $('sumDiscRow').hidden = true; if(totalRow) totalRow.hidden = true;
       if(nowLbl) nowLbl.textContent = 'أول شهر';
       $('sumNow').textContent = fmt(p.egp);
       if(laterLbl) laterLbl.textContent = 'موعد الدفع';
-      $('sumLater').textContent = 'في نفس يوم موافقتك على المعاينة الحية (TestFlight)';
+      $('sumLater').textContent = 'في نفس يوم موافقتك على المعاينة الحية على موبايلك';
       return {key, name:p.name, price:p.egp, pct:0, code:'', total:p.egp, now:p.egp, later:p.egp, monthly:true};
+    }
+    if(p.onetime){
+      /* نقل ملكية: دفعة واحدة كاملة، بدون تقسيط */
+      $('sumPack').textContent = p.name; $('sumPrice').textContent = fmt(p.egp);
+      $('sumDiscRow').hidden = true; if(totalRow) totalRow.hidden = true;
+      if(nowLbl) nowLbl.textContent = 'المبلغ كامل (مرة واحدة)';
+      $('sumNow').textContent = fmt(p.egp);
+      if(laterLbl) laterLbl.textContent = 'موعد الدفع';
+      $('sumLater').textContent = 'بعد الاتفاق على نقل الملكية وتسليم الكود المصدري';
+      return {key, name:p.name, price:p.egp, pct:0, code:'', total:p.egp, now:p.egp, later:0, onetime:true};
     }
     if(totalRow) totalRow.hidden = false;
     if(nowLbl) nowLbl.textContent = live ? 'المطلوب دفعه الآن (50% مقدم)' : 'المقدم بعد تأكيد الحجز (50%)';
@@ -73,8 +83,8 @@
       if(!WAITLIST_FORM_KEY) throw new Error('no key');
       const payload = { access_key: WAITLIST_FORM_KEY, subject: 'طلب حجز LetUsCook ' + ref + ': ' + v('name'), from_name: 'LetUsCook Checkout',
         'رقم الطلب': ref, 'الاسم': v('name'), 'المشروع': v('project'), 'الإيميل': v('email'), 'تواصل (إنستجرام/فيسبوك)': v('contact'),
-        'الباقة': o.name, 'نوع الطلب': o.monthly ? 'اشتراك شهري (المعاينة الحية على TestFlight الأول، وأول شهر يتدفع في نفس يوم الموافقة)' : 'دفعتين (50% مقدم + 50% عند الاستلام)',
-        'السعر الأصلي': o.price, 'برومو كود': o.code || '-', 'الإجمالي بعد الخصم': o.total, 'المقدم': o.monthly ? o.now + ' ج.م (أول شهر — بعد الموافقة على المعاينة)' : o.now, 'المتبقي عند الاستلام': o.monthly ? '-' : o.later,
+        'الباقة': o.name, 'نوع الطلب': o.monthly ? 'اشتراك شهري (المعاينة الحية على الموبايل الأول، وأول شهر يتدفع في نفس يوم الموافقة)' : (o.onetime ? 'دفعة واحدة (نقل ملكية التطبيق: كود مصدري + نقل لحساب العميل)' : 'دفعتين (50% مقدم + 50% عند الاستلام)'),
+        'السعر الأصلي': o.price, 'برومو كود': o.code || '-', 'الإجمالي بعد الخصم': o.total, 'المقدم': o.monthly ? o.now + ' ج.م (أول شهر — بعد الموافقة على المعاينة)' : (o.onetime ? o.now + ' ج.م (دفعة واحدة)' : o.now), 'المتبقي عند الاستلام': (o.monthly || o.onetime) ? '-' : o.later,
         'حالة الدفع': 'لم يتم دفع شيء (طلب فقط)', botcheck: form.elements.botcheck.checked ? 'x' : '' };
       const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload)});
       const j = await r.json(); if(!j.success) throw new Error('fail');

@@ -1,4 +1,4 @@
-/* ===== عالم السوشيال ميديا ثلاثي الأبعاد (Hero) ===== */
+/* ===== عالم رقمي ثلاثي الأبعاد (Hero) ===== */
 (function(){
   const canvas = document.getElementById('universe');
   if(!canvas || typeof THREE === 'undefined') return;
@@ -157,10 +157,10 @@
   /* الكروت الطايرة */
   const cards = [];
   const cardDefs = [
-    {icon:'instagram', bg:['rgba(131,58,180,.55)','rgba(225,48,108,.45)'],  r:4.6, sp:.32,  ph:0,   glow:'#E1306C'},
-    {icon:'tiktok',    bg:['rgba(20,20,30,.7)','rgba(37,244,238,.25)'],     r:5.2, sp:-.26, ph:1.3, glow:'#25F4EE'},
-    {icon:'facebook',  bg:['rgba(24,119,242,.55)','rgba(10,60,140,.45)'],   r:5.8, sp:.22,  ph:2.5, glow:'#1877F2'},
-    {icon:'linkedin',  bg:['rgba(10,102,194,.55)','rgba(4,40,80,.5)'],      r:4.9, sp:-.3,  ph:3.6, glow:'#0A66C2'},
+    {icon:'globe',     bg:['rgba(131,58,180,.55)','rgba(225,48,108,.45)'],  r:4.6, sp:.32,  ph:0,   glow:'#E1306C'},
+    {icon:'email',     bg:['rgba(20,20,30,.7)','rgba(37,244,238,.25)'],     r:5.2, sp:-.26, ph:1.3, glow:'#25F4EE'},
+    {icon:'bell',      bg:['rgba(24,119,242,.55)','rgba(10,60,140,.45)'],   r:5.8, sp:.22,  ph:2.5, glow:'#1877F2'},
+    {icon:'heart',     bg:['rgba(10,102,194,.55)','rgba(4,40,80,.5)'],      r:4.9, sp:-.3,  ph:3.6, glow:'#0A66C2'},
     {icon:'globe',     bg:['rgba(255,184,0,.45)','rgba(120,60,0,.45)'],     r:6.3, sp:.19,  ph:4.6, glow:'#FFB800'},
     {icon:'email',     bg:['rgba(255,85,0,.45)','rgba(120,25,0,.45)'],      r:5.5, sp:-.21, ph:5.4, glow:'#FF5500'},
     {icon:'bell',      bg:['rgba(255,184,0,.4)','rgba(90,45,0,.5)'],        r:6.8, sp:.16,  ph:2.0, glow:'#FFB800'},

@@ -38,8 +38,14 @@ const CHECKOUT_PACKS = {
   starter: { name: 'باقة بداية',      egp: 8900 },
   pro:     { name: 'باقة احتراف',     egp: 16900 },
   full:    { name: 'باقة براند كامل', egp: 29900 },
-  /* اشتراك شهري: معاينة TestFlight الأول، وأول شهر يتدفع في نفس يوم موافقة العميل */
-  'ios-app': { name: 'تطبيق آيفون متكامل على Apple App Store', egp: 2000, monthly: true }
+  /* اشتراكات التطبيقات الشهرية: المعاينة الحية على الموبايل الأول، وأول شهر يتدفع في نفس يوم موافقة العميل */
+  'ios-app':     { name: 'تطبيق آيفون متكامل على Apple App Store', egp: 2000, monthly: true },
+  'android-app': { name: 'تطبيق أندرويد متكامل على Google Play',   egp: 4000, monthly: true },
+  'apps-bundle': { name: 'تطبيق آيفون + أندرويد معاً',             egp: 4000, monthly: true },
+  /* نقل الملكية النهائي: دفعة واحدة تشمل الكود المصدري ونقل التطبيق لحساب العميل */
+  'ios-transfer':     { name: 'نقل ملكية تطبيق iOS (كود مصدري + نقل لحساب المطور)',   egp: 20000, onetime: true },
+  'android-transfer': { name: 'نقل ملكية تطبيق أندرويد (كود مصدري + نقل لحساب العميل)', egp: 10000, onetime: true },
+  'bundle-transfer':  { name: 'نقل ملكية التطبيقين معاً (كود مصدري + نقل لحساب العميل)', egp: 30000, onetime: true }
 };
 /* رابط الـ endpoint (سيرفر/Function) اللي بيكلم Paymob بالمفاتيح السرية.
    المفاتيح (API Key / Integration ID / Iframe ID) ممنوع توضع في الموقع أو الريبو أبداً.
