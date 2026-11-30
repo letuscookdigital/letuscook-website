@@ -251,6 +251,7 @@ document.querySelectorAll('#brandLogo,#footerLogo').forEach(img => {
 (function(){
   /* البرومو مقفول حالياً باتفاق مع صاحب الشركة: لو مفيش أكواد فعّالة، منظهرش أي خانة برومو. */
   const hasCodes = typeof PROMO_CODES !== 'undefined' && Object.keys(PROMO_CODES).length > 0;
+  if(!hasCodes) document.querySelectorAll('[data-promo-head],[data-promo-mini]').forEach(h => h.style.display = 'none');
   const stored = (() => { try{ return sessionStorage.getItem('lc_promo'); }catch(e){ return null; } })();
   const fromUrl = (new URLSearchParams(location.search).get('promo') || '').replace(/\s+/g,'').toUpperCase();
   const startCode = (fromUrl && Object.prototype.hasOwnProperty.call(PROMO_CODES, fromUrl)) ? fromUrl : ((stored && Object.prototype.hasOwnProperty.call(PROMO_CODES, stored)) ? stored : null);
