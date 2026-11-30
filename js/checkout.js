@@ -8,7 +8,7 @@
   const live = !!(typeof PAYMOB_CHECKOUT_ENDPOINT !== 'undefined' && PAYMOB_CHECKOUT_ENDPOINT);
   const q = new URLSearchParams(location.search).get('pack');
   if(q && CHECKOUT_PACKS[q]) form.querySelector('input[name=pack][value='+q+']').checked = true;
-  if(live){ const sub = document.querySelector('.page-head .section-sub'); if(sub) sub.textContent = 'اختار الباقة، اكتب بياناتك، وهنبدأ. ادفع 50% مقدم دلوقتي و50% عند الاستلام.'; const nl = document.querySelector('.co-now span'); if(nl) nl.textContent = 'المطلوب دفعه الآن (50% مقدم)'; }
+  if(live){ const sub = document.querySelector('.page-head .section-sub'); if(sub) sub.textContent = 'اختار الباقة واكتب بياناتك وهنبدأ.'; const nl = document.querySelector('.co-now span');  }
   $('coSubmit').textContent = live ? 'ادفع المقدم دلوقتي' : 'إرسال طلب الحجز';
   $('coStatus').textContent = live ? '' : 'الدفع الأونلاين لسه مش متاح. بتبعت طلبك دلوقتي ومفيش أي مبلغ بيتسحب منك، وهنتواصل معاك لتأكيد الحجز.';
   const totalRow = document.querySelector('.co-total');
@@ -17,6 +17,16 @@
   const calc = () => {
     const key = form.elements.pack.value, p = CHECKOUT_PACKS[key];
     const pct = (window.__promo && window.__promo.pct) || 0;
+    if(p.web){
+      /* الموقع: رسوم الإنشاء الآن، ثم اشتراك شهري تلقائي */
+      $('sumPack').textContent = p.name; $('sumPrice').textContent = fmt(p.egp) + ' إنشاء';
+      $('sumDiscRow').hidden = true; if(totalRow) totalRow.hidden = true;
+      if(nowLbl) nowLbl.textContent = 'رسوم الإنشاء (مرة واحدة)';
+      $('sumNow').textContent = fmt(p.egp);
+      if(laterLbl) laterLbl.textContent = 'الاشتراك الشهري بعد ذلك';
+      $('sumLater').textContent = fmt(p.monthlyAfter) + ' / شهرياً (تجديد تلقائي)';
+      return {key, name:p.name, price:p.egp, pct:0, code:'', total:p.egp, now:p.egp, later:p.monthlyAfter, web:true};
+    }
     if(p.monthly){
       /* اشتراك شهري: المعاينة الحية على الموبايل الأول، وأول شهر يتدفع في نفس يوم الموافقة */
       $('sumPack').textContent = p.name; $('sumPrice').textContent = fmt(p.egp) + ' / شهرياً';
@@ -64,7 +74,7 @@
     const o = calc();
     const ref = 'LC-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).toUpperCase().slice(2,5);
     const btn = $('coSubmit'); btn.disabled = true;
-    const order = { ref, pack:o.name, price:o.price, promo:o.code || '-', total:o.total, deposit:o.now, remaining:o.later, monthly:!!o.monthly };
+    const order = { ref, pack:o.name, price:o.price, promo:o.code || '-', total:o.total, deposit:o.now, remaining:o.later, monthly:!!o.monthly, web:!!o.web };
     try{ sessionStorage.setItem('lc_order', JSON.stringify(order)); }catch(x){}
     try{
       if(live){
@@ -74,7 +84,7 @@
           'الباقة': o.name, 'برومو كود': o.code || '-', 'الإجمالي المتوقع': o.total, 'المقدم المتوقع': o.now, 'حالة الدفع': 'بانتظار الدفع (التأكيد الفعلي من Paymob)', botcheck: '' };
         if(WAITLIST_FORM_KEY) fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(note)}).catch(() => {});
         const base = PAYMOB_CHECKOUT_ENDPOINT.replace(/\/api\/checkout\/?$/, '');
-        const r = await fetch(o.monthly ? base + '/api/subscribe' : PAYMOB_CHECKOUT_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pack:o.key, promo:o.code, name:v('name'), project:v('project'), email:v('email'), contact:v('contact'), botcheck: form.elements.botcheck.checked ? 'x' : ''})});
+        const r = await fetch((o.monthly || o.web) ? base + '/api/subscribe' : PAYMOB_CHECKOUT_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pack:o.key, promo:o.code, name:v('name'), project:v('project'), email:v('email'), contact:v('contact'), botcheck: form.elements.botcheck.checked ? 'x' : ''})});
         const j = await r.json();
         if(!j.iframe_url) throw new Error('no url');
         try{ sessionStorage.setItem('lc_order', JSON.stringify({...order, ref:j.ref})); }catch(x){}
@@ -83,8 +93,8 @@
       if(!WAITLIST_FORM_KEY) throw new Error('no key');
       const payload = { access_key: WAITLIST_FORM_KEY, subject: 'طلب حجز LetUsCook ' + ref + ': ' + v('name'), from_name: 'LetUsCook Checkout',
         'رقم الطلب': ref, 'الاسم': v('name'), 'المشروع': v('project'), 'الإيميل': v('email'), 'تواصل (إنستجرام/فيسبوك)': v('contact'),
-        'الباقة': o.name, 'نوع الطلب': o.monthly ? 'اشتراك شهري (المعاينة الحية على الموبايل الأول، وأول شهر يتدفع في نفس يوم الموافقة)' : (o.onetime ? 'دفعة واحدة (نقل ملكية التطبيق: كود مصدري + نقل لحساب العميل)' : 'دفعتين (50% مقدم + 50% عند الاستلام)'),
-        'السعر الأصلي': o.price, 'برومو كود': o.code || '-', 'الإجمالي بعد الخصم': o.total, 'المقدم': o.monthly ? o.now + ' ج.م (أول شهر — بعد الموافقة على المعاينة)' : (o.onetime ? o.now + ' ج.م (دفعة واحدة)' : o.now), 'المتبقي عند الاستلام': (o.monthly || o.onetime) ? '-' : o.later,
+        'الباقة': o.name, 'نوع الطلب': o.web ? 'رسوم إنشاء مرة واحدة + اشتراك شهري ' + o.later + ' ج.م' : o.monthly ? 'اشتراك شهري (المعاينة الحية على الموبايل الأول، وأول شهر يتدفع في نفس يوم الموافقة)' : (o.onetime ? 'دفعة واحدة (نقل ملكية التطبيق: كود مصدري + نقل لحساب العميل)' : 'دفعتين (50% مقدم + 50% عند الاستلام)'),
+        'السعر الأصلي': o.price, 'برومو كود': o.code || '-', 'الإجمالي بعد الخصم': o.total, 'المقدم': o.monthly ? o.now + ' ج.م (أول شهر — بعد الموافقة على المعاينة)' : (o.onetime ? o.now + ' ج.م (دفعة واحدة)' : o.now), 'المتبقي عند الاستلام': (o.monthly || o.onetime || o.web) ? '-' : o.later,
         'حالة الدفع': 'لم يتم دفع شيء (طلب فقط)', botcheck: form.elements.botcheck.checked ? 'x' : '' };
       const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload)});
       const j = await r.json(); if(!j.success) throw new Error('fail');
