@@ -31,10 +31,10 @@
       /* اشتراك شهري: المعاينة الحية على الموبايل الأول، وأول شهر يتدفع في نفس يوم الموافقة */
       $('sumPack').textContent = p.name; $('sumPrice').textContent = fmt(p.egp) + ' / شهرياً';
       $('sumDiscRow').hidden = true; if(totalRow) totalRow.hidden = true;
-      if(nowLbl) nowLbl.textContent = 'أول شهر';
+      if(nowLbl) nowLbl.textContent = 'الدفعة الأولى (بعد المعاينة والموافقة)';
       $('sumNow').textContent = fmt(p.egp);
-      if(laterLbl) laterLbl.textContent = 'موعد الدفع';
-      $('sumLater').textContent = 'في نفس يوم موافقتك على المعاينة الحية على موبايلك';
+      if(laterLbl) laterLbl.textContent = 'الدفعة التالية';
+      $('sumLater').textContent = fmt(p.egp) + ' بعد 30 يوماً (تجديد تلقائي)';
       return {key, name:p.name, price:p.egp, pct:0, code:'', total:p.egp, now:p.egp, later:p.egp, monthly:true};
     }
     if(p.onetime){
