@@ -38,7 +38,7 @@ const CHECKOUT_PACKS = {
   starter: { name: 'باقة بداية',      egp: 8900 },
   pro:     { name: 'باقة احتراف',     egp: 16900 },
   full:    { name: 'باقة براند كامل', egp: 29900 },
-  /* اشتراك شهري: 0 جنيه مقدم — معاينة TestFlight الأول والاشتراك يبدأ بعد موافقة العميل */
+  /* اشتراك شهري: معاينة TestFlight الأول، وأول شهر يتدفع في نفس يوم موافقة العميل */
   'ios-app': { name: 'تطبيق آيفون متكامل على Apple App Store', egp: 2000, monthly: true }
 };
 /* رابط الـ endpoint (سيرفر/Function) اللي بيكلم Paymob بالمفاتيح السرية.
