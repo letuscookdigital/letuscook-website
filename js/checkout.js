@@ -86,7 +86,9 @@
           'الباقة': o.name, 'برومو كود': o.code || '-', 'الإجمالي المتوقع': o.total, 'المقدم المتوقع': o.now, 'وافق على العقد': 'نعم، بتاريخ ' + acceptedAt, 'حالة الدفع': 'بانتظار الدفع (التأكيد الفعلي من Paymob)', botcheck: '' };
         if(WAITLIST_FORM_KEY) fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(note)}).catch(() => {});
         const base = PAYMOB_CHECKOUT_ENDPOINT.replace(/\/api\/checkout\/?$/, '');
-        const r = await fetch((o.monthly || o.web) ? base + '/api/subscribe' : PAYMOB_CHECKOUT_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pack:o.key, promo:o.code, name:v('name'), project:v('project'), email:v('email'), contact:v('contact'), botcheck: form.elements.botcheck.checked ? 'x' : '', contract_accepted:true, contract_version:'2026-11-30', accepted_at_client:acceptedAt})});
+        const tsEl = document.querySelector('[name="cf-turnstile-response"]'); const tsToken = tsEl ? tsEl.value : '';
+        if(!tsToken) throw new Error('captcha');
+        const r = await fetch((o.monthly || o.web) ? base + '/api/subscribe' : PAYMOB_CHECKOUT_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({pack:o.key, promo:o.code, name:v('name'), project:v('project'), email:v('email'), contact:v('contact'), botcheck: form.elements.botcheck.checked ? 'x' : '', turnstile_token: tsToken, contract_accepted:true, contract_version:'2026-11-30', accepted_at_client:acceptedAt})});
         const j = await r.json();
         if(!j.iframe_url) throw new Error('no url');
         try{ sessionStorage.setItem('lc_order', JSON.stringify({...order, ref:j.ref})); }catch(x){}

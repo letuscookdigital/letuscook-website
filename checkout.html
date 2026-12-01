@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://letuscook-checkout.3assem2216.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https://api.web3forms.com https://letuscook-checkout.3assem2216.workers.dev https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com">
 <title>احجز موقعك | LetUsCook</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,6 +58,7 @@
           <label>يوزرنيم إنستجرام أو رابط حساب فيسبوك *<input name="contact" type="text" dir="ltr" required autocomplete="off" placeholder="@username"></label>
         </div>
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGbz8MXFamlZwyIO" data-theme="auto" style="margin:12px 0"></div>
         <label class="co-agree"><input type="checkbox" name="contract" required> قرأت <a href="contract.html" target="_blank">العقد كامل</a> وموافق عليه</label>
         <label class="co-agree"><input type="checkbox" name="agree" required> موافق على <a href="terms.html" target="_blank">الشروط والأحكام</a> و<a href="refund.html" target="_blank">سياسة الاسترداد</a></label>
         <div class="promo-err" id="coErr" hidden></div>
@@ -92,6 +93,7 @@
   </div>
 </footer>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
 <script src="js/checkout.js"></script>
